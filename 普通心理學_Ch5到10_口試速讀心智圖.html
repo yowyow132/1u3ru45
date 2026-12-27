@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>普通心理學 Ch 5～10 口試急救速讀心智圖</title>
+  <style>
+    :root {
+      --bg-paper: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE6;
+      --ink-main: #1F1D1A;
+      --ink-muted: #5B564E;
+      --border-warm: #E4DDD0;
+      --border-strong: #C9BFA9;
+
+      /* Calm editorial bookmark palette (zero violet/neon) */
+      --gold: #8C6223;
+      --gold-soft: #FAF4E8;
+      --gold-border: #E4D0AB;
+
+      --terra: #9A4A2E;
+      --terra-soft: #FBF2EE;
+      --terra-border: #E8C5B8;
+
+      --slate: #2A4B7C;
+      --slate-soft: #EEF3FA;
+      --slate-border: #B8CBE3;
+
+      --sage: #2B6852;
+      --sage-soft: #EEF6F2;
+      --sage-border: #B8DACB;
+
+      --ochre: #A45A1A;
+      --ochre-soft: #FBF3EA;
+      --ochre-border: #E8CBA8;
+
+      --brick: #8B3238;
+      --brick-soft: #FBF0F1;
+      --brick-border: #E4BFC2;
+
+      --teal: #265363;
+      --teal-soft: #EDF4F6;
+      --teal-border: #B5CFD6;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 2px 10px rgba(31, 29, 26, 0.04);
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Times New Roman", serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 1000;
+      background: var(--ink-main); color: #FFFFFF; padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-sm); font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    :focus-visible { outline: 2.5px solid var(--teal); outline-offset: 2px; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 248, 244, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm); padding: 0.62rem 1.15rem;
+    }
+    .topbar-inner {
+      max-width: 1260px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+    }
+    .brand-mini { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .brand-mini strong { font-family: var(--font-serif); font-size: 1.02rem; }
+    .brand-mini span { font-size: 0.8rem; color: var(--ink-muted); }
+    .toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+
+    .btn {
+      appearance: none; border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--ink-main); font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600;
+      padding: 0.4rem 0.78rem; border-radius: var(--radius-sm); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--bg-subtle); border-color: var(--ink-muted); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--ink-main); color: #FFFFFF; border-color: var(--ink-main); }
+    .btn-primary:hover { background: #35312C; border-color: #35312C; }
+    .btn-speed[aria-pressed="true"] { background: var(--terra-soft); border-color: var(--terra); color: var(--terra); }
+    #btn-toggle-mask[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+    /* Layout */
+    .layout {
+      max-width: 1260px; margin: 0 auto; padding: 1.5rem 1.15rem 4rem;
+      display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 1.9rem; align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky; top: 4.8rem; background: var(--bg-card);
+      border: 1px solid var(--border-warm); border-radius: var(--radius-md);
+      padding: 0.98rem 0.88rem; box-shadow: var(--shadow-card);
+      max-height: calc(100vh - 5.6rem); overflow-y: auto;
+    }
+    .toc-title {
+      font-family: var(--font-serif); font-size: 0.86rem; font-weight: 700;
+      color: var(--ink-muted); letter-spacing: 0.06em; margin: 0 0 0.6rem;
+      padding-bottom: 0.42rem; border-bottom: 1px solid var(--border-warm);
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.16rem; }
+    .toc-group { margin-top: 0.38rem; }
+    .toc-group:first-child { margin-top: 0; }
+    .toc-link {
+      display: block; text-decoration: none; color: var(--ink-main); font-size: 0.82rem;
+      padding: 0.27rem 0.48rem; border-radius: var(--radius-sm); border-left: 3px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+    .toc-link:hover { background: var(--bg-subtle); }
+    .toc-link.is-head { font-weight: 700; }
+    .toc-link.is-sub { padding-left: 0.9rem; font-size: 0.77rem; color: var(--ink-muted); }
+    .t-gold { border-left-color: var(--gold); }
+    .t-terra { border-left-color: var(--terra); }
+    .t-slate { border-left-color: var(--slate); }
+    .t-sage { border-left-color: var(--sage); }
+    .t-ochre { border-left-color: var(--ochre); }
+    .t-brick { border-left-color: var(--brick); }
+    .t-teal { border-left-color: var(--teal); }
+
+    .doc { max-width: 940px; min-width: 0; }
+
+    /* Hero Cover */
+    .hero-sheet {
+      background: var(--bg-card); border: 1px solid var(--border-warm);
+      border-top: 5px solid var(--gold); border-radius: var(--radius-lg);
+      padding: 1.85rem 2rem 1.65rem; box-shadow: var(--shadow-card); margin-bottom: 1.7rem;
+    }
+    .hero-kicker {
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--gold); margin-bottom: 0.4rem;
+    }
+    .hero-sheet h1 {
+      font-family: var(--font-serif); font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+      line-height: 1.3; margin: 0 0 0.58rem;
+    }
+    .hero-lead { font-size: 0.95rem; color: var(--ink-main); margin: 0 0 0.95rem; }
+    .speed-steps {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem;
+      margin: 0.85rem 0 1.05rem;
+    }
+    .speed-step {
+      background: var(--gold-soft); border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm); padding: 0.66rem 0.8rem; font-size: 0.85rem; line-height: 1.5;
+    }
+    .speed-step strong { display: block; color: var(--gold); font-size: 0.84rem; margin-bottom: 0.16rem; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill {
+      font-size: 0.77rem; font-weight: 600; padding: 0.22rem 0.6rem;
+      border-radius: 999px; border: 1px solid var(--border-warm); background: var(--bg-subtle);
+    }
+    .p-terra { background: var(--terra-soft); border-color: var(--terra-border); color: var(--terra); }
+    .p-slate { background: var(--slate-soft); border-color: var(--slate-border); color: var(--slate); }
+    .p-sage { background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage); }
+    .p-ochre { background: var(--ochre-soft); border-color: var(--ochre-border); color: var(--ochre); }
+    .p-brick { background: var(--brick-soft); border-color: var(--brick-border); color: var(--brick); }
+    .p-teal { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal); }
+
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem;
+      margin-top: 1.05rem; padding-top: 0.98rem; border-top: 1px solid var(--border-warm);
+    }
+    .stat-box { background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 0.56rem 0.72rem; }
+    .stat-box strong { display: block; font-size: 1.04rem; color: var(--ink-main); line-height: 1.3; }
+    .stat-box span { font-size: 0.77rem; color: var(--ink-muted); }
+
+    /* Speed Mode Banner (shown only in mindmap-only mode) */
+    .mindmap-banner {
+      display: none; background: var(--terra-soft); border: 1px solid var(--terra-border);
+      border-left: 4px solid var(--terra); border-radius: var(--radius-sm);
+      padding: 0.62rem 0.92rem; margin-bottom: 1.1rem; font-size: 0.88rem; color: var(--terra); font-weight: 600;
+    }
+    body.mindmap-only .mindmap-banner { display: block; }
+    body.mindmap-only .detail-block { display: none !important; }
+    body.mindmap-only .qa-section { display: none !important; }
+    body.mindmap-only .unit-section { margin-top: 1.4rem; }
+    body.mindmap-only .unit-banner { padding: 0.85rem 1.2rem; margin-bottom: 0.75rem; }
+
+    /* Unit Banner */
+    .unit-section { margin-top: 2.2rem; }
+    .unit-banner {
+      background: var(--bg-card); border: 1px solid var(--border-warm); border-left-width: 6px;
+      border-radius: var(--radius-md); padding: 1.12rem 1.4rem; margin-bottom: 1.1rem;
+      box-shadow: var(--shadow-card);
+    }
+    .u-gold { border-left-color: var(--gold); background: linear-gradient(to right, var(--gold-soft), #FFFFFF 42%); }
+    .u-terra { border-left-color: var(--terra); background: linear-gradient(to right, var(--terra-soft), #FFFFFF 42%); }
+    .u-slate { border-left-color: var(--slate); background: linear-gradient(to right, var(--slate-soft), #FFFFFF 42%); }
+    .u-sage { border-left-color: var(--sage); background: linear-gradient(to right, var(--sage-soft), #FFFFFF 42%); }
+    .u-ochre { border-left-color: var(--ochre); background: linear-gradient(to right, var(--ochre-soft), #FFFFFF 42%); }
+    .u-brick { border-left-color: var(--brick); background: linear-gradient(to right, var(--brick-soft), #FFFFFF 42%); }
+    .u-teal { border-left-color: var(--teal); background: linear-gradient(to right, var(--teal-soft), #FFFFFF 42%); }
+
+    .unit-tag { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.2rem; }
+    .u-gold .unit-tag { color: var(--gold); }
+    .u-terra .unit-tag { color: var(--terra); }
+    .u-slate .unit-tag { color: var(--slate); }
+    .u-sage .unit-tag { color: var(--sage); }
+    .u-ochre .unit-tag { color: var(--ochre); }
+    .u-brick .unit-tag { color: var(--brick); }
+    .u-teal .unit-tag { color: var(--teal); }
+    .unit-banner h2 { font-family: var(--font-serif); font-size: 1.4rem; margin: 0 0 0.2rem; line-height: 1.34; }
+    .unit-banner p { margin: 0; font-size: 0.89rem; color: var(--ink-muted); }
+
+    /* SVG Diagram Box */
+    .diagram-box {
+      background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem; margin: 0.7rem 0 1.1rem; box-shadow: var(--shadow-card);
+    }
+    .diagram-title {
+      font-family: var(--font-serif); font-size: 0.96rem; font-weight: 700;
+      margin: 0 0 0.52rem; color: var(--ink-main);
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-md);
+      padding: 1.24rem 1.42rem; margin-bottom: 1.05rem; box-shadow: var(--shadow-card);
+    }
+    .card h3 {
+      font-family: var(--font-serif); font-size: 1.12rem; margin: 0 0 0.62rem;
+      padding-bottom: 0.36rem; border-bottom: 1px solid var(--border-warm); line-height: 1.4;
+    }
+    .card ul, .card ol { margin: 0.3rem 0 0.62rem; padding-left: 1.32rem; }
+    .card li { margin-bottom: 0.34rem; font-size: 0.92rem; }
+    .card li:last-child { margin-bottom: 0; }
+
+    /* Oral 15s Template Box */
+    .oral-box {
+      border-radius: var(--radius-sm); padding: 0.8rem 1rem; margin: 0.75rem 0 0;
+      border: 1px solid var(--border-warm); background: var(--bg-subtle); font-size: 0.89rem;
+    }
+    .oral-box strong.o-head { display: block; font-size: 0.86rem; margin-bottom: 0.28rem; letter-spacing: 0.02em; }
+    .oral-box p { margin: 0.28rem 0; }
+    .oral-box p:last-child { margin-bottom: 0; }
+    .ob-terra { background: var(--terra-soft); border-color: var(--terra-border); border-left: 4px solid var(--terra); }
+    .ob-terra strong.o-head { color: var(--terra); }
+    .ob-slate { background: var(--slate-soft); border-color: var(--slate-border); border-left: 4px solid var(--slate); }
+    .ob-slate strong.o-head { color: var(--slate); }
+    .ob-sage { background: var(--sage-soft); border-color: var(--sage-border); border-left: 4px solid var(--sage); }
+    .ob-sage strong.o-head { color: var(--sage); }
+    .ob-ochre { background: var(--ochre-soft); border-color: var(--ochre-border); border-left: 4px solid var(--ochre); }
+    .ob-ochre strong.o-head { color: var(--ochre); }
+    .ob-brick { background: var(--brick-soft); border-color: var(--brick-border); border-left: 4px solid var(--brick); }
+    .ob-brick strong.o-head { color: var(--brick); }
+    .ob-teal { background: var(--teal-soft); border-color: var(--teal-border); border-left: 4px solid var(--teal); }
+    .ob-teal strong.o-head { color: var(--teal); }
+
+    /* Cloze Mask */
+    .cloze {
+      font-weight: 700; border-bottom: 1.5px dashed var(--border-strong);
+      padding: 0 0.14rem; border-radius: 3px; cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    body.mask-active .cloze:not(.revealed) {
+      background-color: #DED7C8; color: transparent; border-bottom-color: transparent; user-select: none;
+    }
+    body.mask-active .cloze.revealed {
+      background-color: var(--gold-soft); color: var(--ink-main); border-bottom-color: var(--gold);
+    }
+
+    /* Responsive Tables (Modern Web Guidance) */
+    .table-wrapper {
+      overflow-x: auto; max-inline-size: 100%; border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm); margin: 0.72rem 0; background: var(--bg-card);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.86rem; line-height: 1.5; }
+    caption {
+      text-align: left; font-weight: 700; font-size: 0.84rem; color: var(--ink-muted);
+      padding: 0.52rem 0.74rem; background: var(--bg-subtle); border-bottom: 1px solid var(--border-warm);
+    }
+    thead th {
+      position: sticky; inset-block-start: 0; z-index: 2; background: #F4EFE5;
+      color: var(--ink-main); font-weight: 700; text-align: left; padding: 0.52rem 0.62rem;
+      border-bottom: 2px solid var(--border-strong); border-right: 1px solid var(--border-warm);
+      white-space: normal;
+    }
+    thead th:last-child { border-right: none; }
+    tbody th {
+      text-align: left; vertical-align: top; padding: 0.5rem 0.62rem; background: #FAF8F3;
+      font-weight: 700; border-bottom: 1px solid var(--border-warm); border-right: 1px solid var(--border-warm);
+      min-width: 82px;
+    }
+    tbody td {
+      vertical-align: top; padding: 0.5rem 0.62rem;
+      border-bottom: 1px solid var(--border-warm); border-right: 1px solid var(--border-warm);
+      min-width: 96px;
+    }
+    tbody td:last-child { border-right: none; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #FCFBF7; }
+
+    /* Accordions (Modern Web Guidance) */
+    .qa-header-bar { margin: 1.15rem 0 0.65rem; }
+    .qa-header-bar h3 { font-family: var(--font-serif); font-size: 1.12rem; margin: 0; color: var(--ink-main); }
+    .accordion { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.25rem; }
+    .qa-item {
+      background: var(--bg-card); border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-card); overflow: hidden;
+    }
+    .qa-item summary {
+      list-style: none; display: flex; align-items: flex-start; gap: 0.56rem;
+      padding: 0.8rem 1rem; cursor: pointer; font-weight: 700; font-size: 0.92rem;
+      line-height: 1.46; background: var(--bg-card); transition: background-color 0.15s ease;
+    }
+    .qa-item summary::-webkit-details-marker { display: none; }
+    .qa-item summary::before {
+      content: ""; inline-size: 0.5rem; block-size: 0.5rem; flex-shrink: 0;
+      margin-top: 0.44rem; border-right: 2px solid var(--ink-muted); border-bottom: 2px solid var(--ink-muted);
+      transform: rotate(-45deg); transition: transform 0.2s ease;
+    }
+    .qa-item[open] > summary { background: var(--bg-subtle); border-bottom: 1px solid var(--border-warm); }
+    .qa-item[open] > summary::before { transform: rotate(45deg); }
+    .qa-item summary:hover { background: #F6F2EA; }
+
+    .qa-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      padding: 0.12rem 0.44rem; border-radius: 4px; flex-shrink: 0; margin-top: 0.1rem;
+      white-space: nowrap;
+    }
+    .qb-terra { background: var(--terra-soft); color: var(--terra); border: 1px solid var(--terra-border); }
+    .qb-slate { background: var(--slate-soft); color: var(--slate); border: 1px solid var(--slate-border); }
+    .qb-sage { background: var(--sage-soft); color: var(--sage); border: 1px solid var(--sage-border); }
+    .qb-ochre { background: var(--ochre-soft); color: var(--ochre); border: 1px solid var(--ochre-border); }
+    .qb-brick { background: var(--brick-soft); color: var(--brick); border: 1px solid var(--brick-border); }
+    .qb-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+
+    .qa-body { padding: 0.86rem 1.12rem 0.96rem; font-size: 0.9rem; }
+    .qa-body p { margin: 0.26rem 0; }
+    .qa-body p:last-child { margin-bottom: 0; }
+
+    .doc-footer {
+      margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border-warm);
+      font-size: 0.82rem; color: var(--ink-muted); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .toc { top: 6.9rem; max-height: calc(100vh - 7.6rem); }
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; gap: 1rem; padding-top: 1rem; }
+      .toc { position: static; max-height: none; }
+      .toc-list { flex-direction: row; flex-wrap: wrap; gap: 0.3rem; }
+      .toc-group { margin-top: 0; display: contents; }
+      .toc-link.is-sub { display: none; }
+      .toc-link.is-head { border: 1px solid var(--border-warm); border-left-width: 3px; background: var(--bg-paper); padding: 0.3rem 0.56rem; }
+    }
+    @media (max-width: 680px) {
+      .hero-sheet { padding: 1.2rem 1.05rem; }
+      .card { padding: 1.02rem 0.95rem; }
+      .speed-steps { grid-template-columns: 1fr; }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Print / GoodNotes (always shows full notes, expanded Q&As, revealed cloze) */
+    @page { size: A4; margin: 12mm 12mm 14mm 12mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #FFFFFF !important; color: #111111 !important; font-size: 9.4pt; line-height: 1.5; }
+      .topbar, .toc, .no-print, .mindmap-banner { display: none !important; }
+      body.mindmap-only .detail-block { display: block !important; }
+      body.mindmap-only .qa-section { display: block !important; }
+      .layout { display: block; max-width: 100%; padding: 0; margin: 0; }
+      .doc { max-width: 100%; }
+      .hero-sheet, .unit-banner, .card, .diagram-box, .qa-item { box-shadow: none !important; border-color: #CFC8BA !important; }
+      .unit-section.page-break { break-before: page; page-break-before: always; }
+      .unit-banner, .diagram-box, .oral-box, .qa-item, tr { break-inside: avoid; page-break-inside: avoid; }
+      .card h3 { break-after: avoid; page-break-after: avoid; }
+      body.mask-active .cloze:not(.revealed) { background: transparent !important; color: #111111 !important; border-bottom: 1px solid #999999 !important; }
+      .table-wrapper { overflow: visible !important; }
+      thead th { position: static !important; }
+      table { font-size: 8.2pt; }
+      tbody th, tbody td { min-width: 0; padding: 0.34rem 0.42rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要心智圖內容</a>
+
+  <header class="topbar no-print" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <strong>普通心理學 Ch 5～10 口試急救心智圖</strong>
+        <span>明天口試高速掃描版｜共 186 頁濃縮</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-speed" id="btn-mindmap-only" aria-pressed="false">極速模式：只看心智圖</button>
+        <button type="button" class="btn" id="btn-toggle-mask" aria-pressed="false">開啟背誦遮罩</button>
+        <button type="button" class="btn" id="btn-toggle-all-qa" aria-expanded="false">展開全部口試擬答</button>
+        <button type="button" class="btn btn-primary" id="btn-print">列印 / 存成 PDF (GoodNotes)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc no-print" aria-label="章節快速導覽">
+      <p class="toc-title">口試急救導覽</p>
+      <ul class="toc-list">
+        <li class="toc-group">
+          <a class="toc-link is-head t-gold" href="#part-0">Part 0｜衛星總圖</a>
+          <a class="toc-link is-sub" href="#p0-confuse">12 組易混淆速查</a>
+        </li>
+        <li class="toc-group"><a class="toc-link is-head t-terra" href="#ch-5">Ch 5｜推理判斷決策</a></li>
+        <li class="toc-group"><a class="toc-link is-head t-slate" href="#ch-6">Ch 6｜智力性格測量</a></li>
+        <li class="toc-group"><a class="toc-link is-head t-sage" href="#ch-7">Ch 7｜社會認知互動</a></li>
+        <li class="toc-group"><a class="toc-link is-head t-ochre" href="#ch-8">Ch 8｜動機與情緒</a></li>
+        <li class="toc-group"><a class="toc-link is-head t-brick" href="#ch-9">Ch 9｜異常與治療</a></li>
+        <li class="toc-group"><a class="toc-link is-head t-teal" href="#ch-10">Ch 10｜壓力與正向</a></li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-gold" href="#part-7">Part 7｜24 題口試</a>
+          <a class="toc-link is-sub" href="#qa-ch5">Ch 5–7 模擬題</a>
+          <a class="toc-link is-sub" href="#qa-ch8">Ch 8–10 模擬題</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="main-content" class="doc">
+      <div class="mindmap-banner no-print" role="status">目前為「極速模式」：已隱藏文字詳卡與題庫，僅顯示 7 張核心 SVG 心智圖供 90 秒高速掃描。再次點擊頂部按鈕即可恢復完整筆記。</div>
+
+      <!-- HERO -->
+      <section class="hero-sheet" aria-labelledby="doc-title">
+        <div class="hero-kicker">GENERAL PSYCHOLOGY (3RD CONCISE ED.) · CH 5–10 ORAL EXAM MINDMAP</div>
+        <h1 id="doc-title">普通心理學 Ch 5～10 口試急救速讀心智圖</h1>
+        <p class="hero-lead">完整涵蓋《心理學（第三版簡明版）》<code>普心5.pdf</code>～<code>普心10.pdf</code>（共 186 頁掃描圖檔精讀擷取）。專為「明天就要口試、時間極度緊迫」設計：每章先一張樹狀心智圖，再用極短核心卡與 15 秒開口模板幫你穩住考場。</p>
+        <div class="speed-steps">
+          <div class="speed-step"><strong>第 1 輪（3 分鐘）</strong>點頂部「極速模式：只看心智圖」，一口氣掃完 7 張樹狀心智圖抓主幹。</div>
+          <div class="speed-step"><strong>第 2 輪（10 分鐘）</strong>切回完整模式，速讀 Part 0 易混淆表與各章「15 秒口試模板」。</div>
+          <div class="speed-step"><strong>第 3 輪（15 分鐘）</strong>開背誦遮罩抽考，挑 Part 7 的 24 題口試擬答大聲唸順。</div>
+        </div>
+        <div class="pill-row">
+          <span class="pill p-terra">Ch 5 推理判斷決策</span>
+          <span class="pill p-slate">Ch 6 智力性格測量</span>
+          <span class="pill p-sage">Ch 7 社會認知互動</span>
+          <span class="pill p-ochre">Ch 8 動機與情緒</span>
+          <span class="pill p-brick">Ch 9 心理異常治療</span>
+          <span class="pill p-teal">Ch 10 壓力正向心理</span>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-box"><strong>6 章 / 186 頁</strong><span>全數影像精讀核對</span></div>
+          <div class="stat-box"><strong>7 張心智圖</strong><span>1 張總圖 + 6 章分圖</span></div>
+          <div class="stat-box"><strong>12 組易混淆</strong><span>一句話口試秒判別</span></div>
+          <div class="stat-box"><strong>24 題擬答</strong><span>定義 → 重點 → 舉例</span></div>
+        </div>
+      </section>
+
+      <!-- PART 0 -->
+      <section id="part-0" class="unit-section">
+        <div class="unit-banner u-gold">
+          <div class="unit-tag">Part 0 · Master Mindmap &amp; Quick Pairs</div>
+          <h2>六章衛星心智總圖＋12 組跨章高頻易混淆</h2>
+          <p>先建立整科地圖，再記住最容易被教授抓出來比較的概念配對。</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">心智總圖 0｜普通心理學 Ch 5～10 六章全覽衛星圖</div>
+          <svg id="svg-master" viewBox="0 0 920 1006" role="img" aria-label="普通心理學第五至十章六章衛星心智總圖">
+<rect x="2" y="2" width="916" height="1002" rx="10" fill="#FAF4E8" stroke="#E4D0AB" stroke-width="1.2" />
+<path d="M 176.0 503.0 C 199.0 503.0, 199.0 98.0, 222.0 98.0" fill="none" stroke="#9A4A2E" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 378.0 98.0 C 401.0 98.0, 401.0 42.5, 424.0 42.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 98.0 C 401.0 98.0, 401.0 79.5, 424.0 79.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 98.0 C 401.0 98.0, 401.0 116.5, 424.0 116.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 98.0 C 401.0 98.0, 401.0 153.5, 424.0 153.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 503.0 C 199.0 503.0, 199.0 260.0, 222.0 260.0" fill="none" stroke="#2A4B7C" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 378.0 260.0 C 401.0 260.0, 401.0 204.5, 424.0 204.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 260.0 C 401.0 260.0, 401.0 241.5, 424.0 241.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 260.0 C 401.0 260.0, 401.0 278.5, 424.0 278.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 260.0 C 401.0 260.0, 401.0 315.5, 424.0 315.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 503.0 C 199.0 503.0, 199.0 422.0, 222.0 422.0" fill="none" stroke="#2B6852" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 378.0 422.0 C 401.0 422.0, 401.0 366.5, 424.0 366.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 422.0 C 401.0 422.0, 401.0 403.5, 424.0 403.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 422.0 C 401.0 422.0, 401.0 440.5, 424.0 440.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 422.0 C 401.0 422.0, 401.0 477.5, 424.0 477.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 503.0 C 199.0 503.0, 199.0 584.0, 222.0 584.0" fill="none" stroke="#A45A1A" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 378.0 584.0 C 401.0 584.0, 401.0 528.5, 424.0 528.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 584.0 C 401.0 584.0, 401.0 565.5, 424.0 565.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 584.0 C 401.0 584.0, 401.0 602.5, 424.0 602.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 584.0 C 401.0 584.0, 401.0 639.5, 424.0 639.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 503.0 C 199.0 503.0, 199.0 746.0, 222.0 746.0" fill="none" stroke="#8B3238" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 378.0 746.0 C 401.0 746.0, 401.0 690.5, 424.0 690.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 746.0 C 401.0 746.0, 401.0 727.5, 424.0 727.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 746.0 C 401.0 746.0, 401.0 764.5, 424.0 764.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 746.0 C 401.0 746.0, 401.0 801.5, 424.0 801.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 503.0 C 199.0 503.0, 199.0 908.0, 222.0 908.0" fill="none" stroke="#265363" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 378.0 908.0 C 401.0 908.0, 401.0 852.5, 424.0 852.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 908.0 C 401.0 908.0, 401.0 889.5, 424.0 889.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 908.0 C 401.0 908.0, 401.0 926.5, 424.0 926.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 378.0 908.0 C 401.0 908.0, 401.0 963.5, 424.0 963.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<rect x="18" y="469.0" width="158" height="68" rx="9" fill="#8C6223" />
+<text x="97.0" y="497.0" text-anchor="middle" dominant-baseline="central" font-size="13.4" font-weight="700" fill="#FFFFFF">普通心理學</text>
+<text x="97.0" y="518.0" text-anchor="middle" dominant-baseline="central" font-size="9.8" fill="#FAF8F4" fill-opacity="0.92">Ch 5–10 全覽總圖</text>
+<rect x="222" y="81.0" width="156" height="34" rx="7" fill="#9A4A2E" />
+<text x="300.0" y="98.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">Ch 5 推理判斷與決策</text>
+<rect x="424" y="28.0" width="337.4" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="42.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">思考 4 研究法：出聲思考・反應時間・錯誤分析・電腦模擬</text>
+<rect x="424" y="65.0" width="361.6" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="79.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">演繹推理：Wason 選擇作業與三大理論（邏輯/基模/心理模式）</text>
+<rect x="424" y="102.0" width="370.3" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="116.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">歸納與捷思：可得性（名人名）・代表性（琳達問題）・快思慢想</text>
+<rect x="424" y="139.0" width="345.6" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="153.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">假說、框架與語言：肯定偏誤・亞洲疾病框架・Bloom vs. Au</text>
+<rect x="222" y="243.0" width="156" height="34" rx="7" fill="#2A4B7C" />
+<text x="300.0" y="260.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">Ch 6 智力、性格與測量</text>
+<rect x="424" y="190.0" width="347.7" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="204.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">智力 3 取向：心理計量（g/gf-gc/CHC）・社會實用・PASS</text>
+<rect x="424" y="227.0" width="329.7" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="241.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">測驗與差異：信效度・弗林效應・巴南效應・WAIS/CAS2</text>
+<rect x="424" y="264.0" width="359.1" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="278.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">性格特質論：艾森克 3 向度・Big Five・華人 7 向度・MMPI-2</text>
+<rect x="424" y="301.0" width="310.9" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="315.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">三大典範：心理分析（防衛機轉）・社會學習・人本論</text>
+<rect x="222" y="405.0" width="156" height="34" rx="7" fill="#2B6852" />
+<text x="300.0" y="422.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">Ch 7 社會認知與互動</text>
+<rect x="424" y="352.0" width="337.4" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="366.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">思考者 4 假設：一致性・天真科學家・認知吝嗇・機動策略</text>
+<rect x="424" y="389.0" width="322.8" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="403.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">歸因與偏誤：海德・相對推論・凱利共變・基本歸因謬誤</text>
+<rect x="424" y="426.0" width="352.1" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="440.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">群體負面：旁觀者效應・Asch 從眾・Milgram 服從・監獄實驗</text>
+<rect x="424" y="463.0" width="361.1" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="477.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">決策與正面：極化・團體思維（豬玀灣）・助人 5 步・吊橋愛情</text>
+<rect x="222" y="567.0" width="156" height="34" rx="7" fill="#A45A1A" />
+<text x="300.0" y="584.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">Ch 8 動機與情緒</text>
+<rect x="424" y="514.0" width="334.4" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="528.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">動機與生理：驅力減低・最佳激發・LH/VMH・性反應 4 期</text>
+<rect x="424" y="551.0" width="342.5" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="565.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">成就與階層：遊戲工作化・2×2 成就目標・馬士洛 6 層階層</text>
+<rect x="424" y="588.0" width="360.9" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="602.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">情緒 5 成分：評估・生理/測謊・7 表情+展示規則・行為・體驗</text>
+<rect x="424" y="625.0" width="336.5" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="639.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">理論與調節：詹郎/坎巴/斯辛・擴展與建立・Gross 5 階段</text>
+<rect x="222" y="729.0" width="156" height="34" rx="7" fill="#8B3238" />
+<text x="300.0" y="746.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">Ch 9 心理異常與治療</text>
+<rect x="424" y="676.0" width="352.4" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="690.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">判定與分類：異常 4 標準・DSM-5 三面向・ICD-11 電玩失調</text>
+<rect x="424" y="713.0" width="334.9" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="727.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">主要疾病：焦慮/OCD・憂鬱/雙相・思覺失調・人格・失智</text>
+<rect x="424" y="750.0" width="360.4" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="764.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">心理治療：動力・CBT（遞減/洪水/DBT）・人本 3 條件・正念</text>
+<rect x="424" y="787.0" width="345.2" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="801.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">生物與療效：SSRI/鋰鹽/TD・ECT/rTMS・共同因素與偏好</text>
+<rect x="222" y="891.0" width="156" height="34" rx="7" fill="#265363" />
+<text x="300.0" y="908.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">Ch 10 壓力調適與正向</text>
+<rect x="424" y="838.0" width="348.6" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="852.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">壓力與生理：壓力源/評估/反應・戰或逃・PNI・GAS 3 階段</text>
+<rect x="424" y="875.0" width="338.9" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="889.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">性格與因應：3C/A 型/C 型・問題 vs. 情緒因應・免疫訓練</text>
+<rect x="424" y="912.0" width="347.0" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="926.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">正向核心：幸福感 50/10/40・PERMA・ABCDE 樂觀・MBSR</text>
+<rect x="424" y="949.0" width="342.5" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="436.0" y="963.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">資源與幽默：感恩清單/拜訪・Grit 恆毅力・HSQ 2×2 幽默</text>
+</svg>
+        </div>
+
+        <article id="p0-confuse" class="card detail-block">
+          <h3>12 組跨章高頻易混淆速查表（口試最愛考比較題）</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-confuse">
+            <table>
+              <caption id="cap-confuse">普心 Ch 5–10 教授最常追問的 12 組比較配對</caption>
+              <thead>
+                <tr>
+                  <th scope="col">易混淆組別</th>
+                  <th scope="col">A 概念核心</th>
+                  <th scope="col">B 概念核心</th>
+                  <th scope="col" style="min-width:128px;">口試一句判別</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">演繹 vs. 歸納<br>（Ch 5）</th>
+                  <td>前提真 → 結論<strong>必真</strong>（重形式）</td>
+                  <td>前提真 → 結論<strong>可能真</strong>（含不確定性）</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">有效性 vs. 堅強度</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">可得性 vs. 代表性<br>（Ch 5）</th>
+                  <td>記憶有多<strong>容易提取</strong>（名人名）</td>
+                  <td>外表有多<strong>像典型原型</strong>（琳達問題）</td>
+                  <td>容易想到 vs. 像刻板樣本</td>
+                </tr>
+                <tr>
+                  <th scope="row">流體 vs. 結晶<br>（Ch 6）</th>
+                  <td><strong>gf</strong>：解新奇問題，較少靠教育</td>
+                  <td><strong>gc</strong>：知識與運用，受文化教育影響</td>
+                  <td>現場破關力 vs. 累積知識庫</td>
+                </tr>
+                <tr>
+                  <th scope="row">遺傳性 h² 誤區<br>（Ch 6）</th>
+                  <td>針對<strong>群體變異</strong>比例（智力 .4–.8）</td>
+                  <td><strong>不能</strong>套用單一個體或代表不可改變</td>
+                  <td>群體指標，非個人基因比</td>
+                </tr>
+                <tr>
+                  <th scope="row">基本歸因謬誤 vs.<br>行動者觀察者</th>
+                  <td>看<strong>他人</strong>：偏內在性情歸因</td>
+                  <td><strong>他人 vs. 自己</strong>：評人內在、評己情境</td>
+                  <td>單談別人 vs. 對比人與己</td>
+                </tr>
+                <tr>
+                  <th scope="row">刻板印象・偏見・<br>歧視（Ch 7）</th>
+                  <td>認知（觀念）→ 情緒態度（負評）</td>
+                  <td>行為（負向區別待遇）</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">想 → 感覺 → 做出來</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">從眾 vs. 服從<br>（Ch 7）</th>
+                  <td>壓力來自<strong>同儕多數</strong>（Asch）</td>
+                  <td>壓力來自<strong>權威指令</strong>（Milgram）</td>
+                  <td>平輩壓力 vs. 上對下命令</td>
+                </tr>
+                <tr>
+                  <th scope="row">團體極化 vs.<br>團體思維（Ch 7）</th>
+                  <td>討論後態度<strong>變得更極端</strong></td>
+                  <td>高凝聚力下<strong>壓抑異議</strong>致爛決策</td>
+                  <td>更冒險/保守 vs. 沒人敢反對</td>
+                </tr>
+                <tr>
+                  <th scope="row">詹郎・坎巴・斯辛<br>（Ch 8）</th>
+                  <td>詹郎：生理 → 情緒；坎巴：生理 ∥ 情緒</td>
+                  <td>斯辛：生理 ＋ 認知評估 → 情緒</td>
+                  <td>先身體 / 同時 / 加腦補</td>
+                </tr>
+                <tr>
+                  <th scope="row">敏感遞減 vs.<br>洪水法（Ch 9）</th>
+                  <td><strong>逐步</strong>由輕到重＋放鬆（對抗條件化）</td>
+                  <td><strong>直接</strong>面對最怕刺激（無從逃避）</td>
+                  <td>漸進練 vs. 直接丟下水</td>
+                </tr>
+                <tr>
+                  <th scope="row">正性 vs. 負性症狀<br>（Ch 9）</th>
+                  <td><strong>多出來</strong>（幻覺妄想・多巴胺過多）</td>
+                  <td><strong>缺損的</strong>（低動機淡漠・皮質過少）</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">加法症狀 vs. 減法症狀</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">問題導向 vs.<br>情緒焦點（Ch 10）</th>
+                  <td><strong>改變壓力源</strong>（可控壓力適用）</td>
+                  <td><strong>改變感受與想法</strong>（難控壓力適用）</td>
+                  <td>解決事情 vs. 解決心情</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- CH 5 -->
+      <section id="ch-5" class="unit-section page-break">
+        <div class="unit-banner u-terra">
+          <div class="unit-tag">Chapter 5 · PDF P1–28 (Book P139–166)</div>
+          <h2>推理、判斷與決策</h2>
+          <p>重點抓牢：Wason 作業、兩大捷思實驗、快思慢想雙系統、亞洲疾病框架效果與 Bloom vs. Au 語言爭議。</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">心智圖 1｜Ch 5 推理、判斷與決策核心架構</div>
+          <svg id="svg-ch5" viewBox="0 0 920 571" role="img" aria-label="第五章 推理判斷與決策心智圖">
+<rect x="2" y="2" width="916" height="567" rx="10" fill="#FBF2EE" stroke="#E8C5B8" stroke-width="1.2" />
+<path d="M 176.0 285.5 C 199.0 285.5, 199.0 79.5, 222.0 79.5" fill="none" stroke="#9A4A2E" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 42.5, 420.0 42.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 79.5, 420.0 79.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 116.5, 420.0 116.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 285.5 C 199.0 285.5, 199.0 204.5, 222.0 204.5" fill="none" stroke="#9A4A2E" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 204.5 C 397.0 204.5, 397.0 167.5, 420.0 167.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 204.5 C 397.0 204.5, 397.0 204.5, 420.0 204.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 204.5 C 397.0 204.5, 397.0 241.5, 420.0 241.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 285.5 C 199.0 285.5, 199.0 348.0, 222.0 348.0" fill="none" stroke="#9A4A2E" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 348.0 C 397.0 348.0, 397.0 292.5, 420.0 292.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 348.0 C 397.0 348.0, 397.0 329.5, 420.0 329.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 348.0 C 397.0 348.0, 397.0 366.5, 420.0 366.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 348.0 C 397.0 348.0, 397.0 403.5, 420.0 403.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 285.5 C 199.0 285.5, 199.0 491.5, 222.0 491.5" fill="none" stroke="#9A4A2E" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 491.5 C 397.0 491.5, 397.0 454.5, 420.0 454.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 491.5 C 397.0 491.5, 397.0 491.5, 420.0 491.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 491.5 C 397.0 491.5, 397.0 528.5, 420.0 528.5" fill="none" stroke="#9A4A2E" stroke-width="1.45" stroke-opacity="0.55" />
+<rect x="18" y="251.5" width="158" height="68" rx="9" fill="#9A4A2E" />
+<text x="97.0" y="279.5" text-anchor="middle" dominant-baseline="central" font-size="13.4" font-weight="700" fill="#FFFFFF">Ch 5</text>
+<text x="97.0" y="300.5" text-anchor="middle" dominant-baseline="central" font-size="9.8" fill="#FAF8F4" fill-opacity="0.92">推理・判斷・決策</text>
+<rect x="222" y="62.5" width="152" height="34" rx="7" fill="#9A4A2E" />
+<text x="298.0" y="79.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">思考與研究 4 法</text>
+<rect x="420" y="28.0" width="254.3" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="42.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">概念 = 類別：心理表徵打包特徵，以簡御繁</text>
+<rect x="420" y="65.0" width="298.2" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="79.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">出聲思考謄本（GPS）・反應時間（麻雀快於企鵝）</text>
+<rect x="420" y="102.0" width="299.1" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="116.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">錯誤分析（認知錯覺）・電腦模擬（程式驗證理論）</text>
+<rect x="222" y="187.5" width="152" height="34" rx="7" fill="#9A4A2E" />
+<text x="298.0" y="204.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">演繹推理（必真）</text>
+<rect x="420" y="153.0" width="287.2" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="167.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">重邏輯形式，前提真結論必真；信念偏誤干擾推論</text>
+<rect x="420" y="190.0" width="347.2" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="204.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">Wason 作業（E,K,4,7）：正解 E+7，&lt;10% 翻 7（相稱偏誤）</text>
+<rect x="420" y="227.0" width="349.7" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="241.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">3 理論：心智邏輯 / 實用基模（郵務 81%）/ 心理模式（WM）</text>
+<rect x="222" y="331.0" width="152" height="34" rx="7" fill="#9A4A2E" />
+<text x="298.0" y="348.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">歸納・捷思・雙系統</text>
+<rect x="420" y="278.0" width="282.3" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="292.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">歸納具不確定性；含統計捷思（Nisbett, 1983）</text>
+<rect x="420" y="315.0" width="277.1" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="329.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">可得性捷思：T&amp;K 名人名實驗（80% 錯判人數）</text>
+<rect x="420" y="352.0" width="276.2" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="366.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">代表性捷思：琳達問題（85–90% 違合取機率）</text>
+<rect x="420" y="389.0" width="332.0" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="403.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">雙系統：系統一快思（直覺省力）vs. 系統二慢想（耗能）</text>
+<rect x="222" y="474.5" width="152" height="34" rx="7" fill="#9A4A2E" />
+<text x="298.0" y="491.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">假說・框架・語言</text>
+<rect x="420" y="440.0" width="270.2" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="454.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">肯定偏誤：Wason 2-4-6 僅 21% 對；錯覺相關</text>
+<rect x="420" y="477.0" width="345.0" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="491.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">框架效果（亞洲疾病）：獲救 72% 避風險 / 死亡 78% 冒風險</text>
+<rect x="420" y="514.0" width="322.8" height="29" rx="6" fill="#FFFFFF" stroke="#9A4A2E" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="528.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">語言相對假說：Bloom（98% vs 6%）→ Au 修正翻譯消失</text>
+</svg>
+        </div>
+
+        <article class="card detail-block">
+          <h3>核心概念極速卡（關鍵數字與實驗）</h3>
+          <ul>
+            <li><strong>研究思考 4 法</strong>：<strong>出聲思考謄本</strong>（Newell &amp; Simon 建 GPS）、<strong>反應時間分析</strong>（「麻雀是鳥」快於「企鵝是鳥」）、<strong>錯誤分析</strong>（偏離規準系統稱<strong>認知錯覺</strong>）、<strong>電腦模擬</strong>。</li>
+            <li><strong>華森選擇作業（Wason, 1966）</strong>：「母音背面必是偶數」，卡面 <code>E, K, 4, 7</code> → 正解 <strong>E 與 7</strong>，但不到 <strong>10%</strong> 翻 7（<strong>相稱偏誤</strong> matching bias）。<strong>實用推理基模論</strong>（許可基模）解釋郵務信封題正確率 <strong>81%</strong> vs. 抽象卡片 <strong>15%</strong>；<strong>心理模式論</strong>則指受限於工作記憶容量。</li>
+            <li><strong>兩大捷思經典實驗</strong>：<strong>可得性捷思</strong>（T&amp;K 1973 名人名實驗：<strong>80%</strong> 判錯，名人記憶高 50%）；<strong>代表性捷思</strong>（<strong>琳達問題</strong>：<strong>85–90%</strong> 把 <code>P(T&amp;F)</code> 排在 <code>P(T)</code> 前，違反機率法則）。</li>
+            <li><strong>雙系統模式（Kahneman）</strong>：<strong>系統一（快思）</strong>自動化省資源（腹側中前額葉／左顳葉）；<strong>系統二（慢想）</strong>耗能邏輯分析檢核（右額下區／雙側上頂葉）。</li>
+            <li><strong>假說檢定與肯定偏誤</strong>：<strong>Wason 2-4-6</strong>（正解：上升的數字）首輪僅 <strong>21%</strong> 答對，因只找肯定證據不找反例；科學原則是「可否證、不可完全證實」。</li>
+            <li><strong>框架效果（亞洲疾病問題）</strong>：獲救框架「救活 200 人」<strong>72%</strong> 避風險選確定案；死亡框架「死 400 人」<strong>78%</strong> 冒風險選賭一把。</li>
+            <li><strong>語言相對假說（Sapir-Whorf）</strong>：<strong>Bloom (1981)</strong> 英語理解假設語氣 <strong>98%</strong> vs. 漢語 <strong>6%</strong>；<strong>Terry Au (1983)</strong> 修正蹩腳中文翻譯後差異完全消失（Liu, 1985 單語者亦無差）。</li>
+          </ul>
+          <div class="oral-box ob-terra">
+            <strong class="o-head">15 秒口試開口模板</strong>
+            <p><strong>問快思慢想與捷思：</strong>「人省資源會用系統一跑捷思，像靠提取難度的可得性捷思，或像不像原型的代表性捷思（如琳達問題）；系統二負責慢想檢核與修正。」</p>
+            <p><strong>問語言決定思考嗎：</strong>「Bloom 曾稱中文缺乏假設語氣影響推理，但 Terry Au 修正翻譯瑕疵後差異消失；不過語言與色彩認知仍顯示兩者有交互影響。」</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- CH 6 -->
+      <section id="ch-6" class="unit-section page-break">
+        <div class="unit-banner u-slate">
+          <div class="unit-tag">Chapter 6 · PDF P1–33 (Book P167–199)</div>
+          <h2>智力、性格與測量</h2>
+          <p>重點抓牢：智力三大取向、測驗演進、遺傳率誤區、巴南效應、Big Five、防衛機轉與三大性格典範批評。</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">心智圖 2｜Ch 6 智力、性格與測量核心架構</div>
+          <svg id="svg-ch6" viewBox="0 0 920 608" role="img" aria-label="第六章 智力、性格與測量心智圖">
+<rect x="2" y="2" width="916" height="604" rx="10" fill="#EEF3FA" stroke="#B8CBE3" stroke-width="1.2" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 79.5, 222.0 79.5" fill="none" stroke="#2A4B7C" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 42.5, 420.0 42.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 79.5, 420.0 79.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 116.5, 420.0 116.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 223.0, 222.0 223.0" fill="none" stroke="#2A4B7C" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 167.5, 420.0 167.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 204.5, 420.0 204.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 241.5, 420.0 241.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 278.5, 420.0 278.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 366.5, 222.0 366.5" fill="none" stroke="#2A4B7C" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 366.5 C 397.0 366.5, 397.0 329.5, 420.0 329.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 366.5 C 397.0 366.5, 397.0 366.5, 420.0 366.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 366.5 C 397.0 366.5, 397.0 403.5, 420.0 403.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 510.0, 222.0 510.0" fill="none" stroke="#2A4B7C" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 510.0 C 397.0 510.0, 397.0 454.5, 420.0 454.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 510.0 C 397.0 510.0, 397.0 491.5, 420.0 491.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 510.0 C 397.0 510.0, 397.0 528.5, 420.0 528.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 510.0 C 397.0 510.0, 397.0 565.5, 420.0 565.5" fill="none" stroke="#2A4B7C" stroke-width="1.45" stroke-opacity="0.55" />
+<rect x="18" y="270.0" width="158" height="68" rx="9" fill="#2A4B7C" />
+<text x="97.0" y="298.0" text-anchor="middle" dominant-baseline="central" font-size="13.4" font-weight="700" fill="#FFFFFF">Ch 6</text>
+<text x="97.0" y="319.0" text-anchor="middle" dominant-baseline="central" font-size="9.8" fill="#FAF8F4" fill-opacity="0.92">智力・性格・測量</text>
+<rect x="222" y="62.5" width="152" height="34" rx="7" fill="#2A4B7C" />
+<text x="298.0" y="79.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">智力 3 大取向</text>
+<rect x="420" y="28.0" width="326.8" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="42.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">心理計量：g 因素・流體 gf &amp; 結晶 gc・CHC（16 能力）</text>
+<rect x="420" y="65.0" width="319.7" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="79.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">社會實用：加德納 8 多元・EQ 4 成分・史登伯格三元論</text>
+<rect x="420" y="102.0" width="297.9" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="116.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">認知神經：PASS 理論（計畫・注意・同時・連續）</text>
+<rect x="222" y="206.0" width="152" height="34" rx="7" fill="#2A4B7C" />
+<text x="298.0" y="223.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">差異・測驗史・品質</text>
+<rect x="420" y="153.0" width="322.6" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="167.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">遺傳 h²=.4–.8（群體指標）；弗林效應百年升約 30 分</text>
+<rect x="420" y="190.0" width="337.1" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="204.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">品質 3 要素：信度・效度・標準化；巴南效應（75% 覺準）</text>
+<rect x="420" y="227.0" width="311.4" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="241.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">高爾頓 → 比西 → 史比（IQ）→ 魏氏 WAIS → CAS2</text>
+<rect x="420" y="264.0" width="310.9" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="278.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">專家症候群（單項卓越・左腦補償）；皮紋檢測無效度</text>
+<rect x="222" y="349.5" width="152" height="34" rx="7" fill="#2A4B7C" />
+<text x="298.0" y="366.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">性格特質論</text>
+<rect x="420" y="315.0" width="322.8" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="329.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">詞彙演進：4500 → Cattell 16 → 艾森克 3 → Big Five</text>
+<rect x="420" y="352.0" width="277.8" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="366.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">OCEAN（開放・負責・外向・和悅・情緒穩定）</text>
+<rect x="420" y="389.0" width="327.7" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="403.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">楊國樞華人 7 向度；MMPI-2（567 題+效度量尺）・柯氏</text>
+<rect x="222" y="493.0" width="152" height="34" rx="7" fill="#2A4B7C" />
+<text x="298.0" y="510.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">三大性格典範</text>
+<rect x="420" y="440.0" width="340.9" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="454.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">心理分析：冰山/本自超我/10 防衛機轉（缺點：無法否證）</text>
+<rect x="420" y="477.0" width="341.6" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="491.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">投射測驗：羅夏克（10 張, R-PAS）・TAT（19 張）缺常模</text>
+<rect x="420" y="514.0" width="299.1" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="528.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">社會學習：不倒翁觀察學習・相互決定論・自我效能</text>
+<rect x="420" y="551.0" width="327.3" height="29" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="565.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">人本論（Rogers）：實現傾向・無條件關懷（循環論證）</text>
+</svg>
+        </div>
+
+        <article class="card detail-block">
+          <h3>核心概念極速卡（關鍵數字與學者）</h3>
+          <ul>
+            <li><strong>智力核心與三大取向</strong>：核心為「適應不同環境的能力」。<strong>心理計量</strong>（Spearman g/s、Cattell gf/gc、CHC 16 能力）；<strong>社會實用</strong>（Gardner 8 智能、Mayer &amp; Salovey EQ 4 成分、Sternberg 分析／實用／創意三元論，如巴西街頭童工）；<strong>認知神經</strong>（<strong>PASS 理論</strong>：計畫・注意・同時・連續）。</li>
+            <li><strong>差異與測驗演進</strong>：<strong>弗林效應</strong>（百年升約 <strong>30 分</strong>，主升非語文／流體智力）；男女總分無差（女偏語文閱讀、男偏空間且數理變異大）。演進：高爾頓（創雙生子法）→ 比西（1905 心智年齡）→ 史比（IQ，CHC）→ 魏氏 WAIS（FSIQ + 4 指數）→ <strong>CAS2</strong>（PASS，均值 100 / SD 15）。</li>
+            <li><strong>巴南效應與偽測驗</strong>：Ulrich et al. (1963) 給同一份籠統描述，<strong>75%</strong> 覺得很準（均分 4.26/5）；皮紋檢測則無科學效度證據。真正測驗必備<strong>信度、效度、標準化（常模）</strong>。</li>
+            <li><strong>特質論與測量</strong>：Allport 4500 → Cattell 16 → 艾森克 3 向度（E 網狀活化系統 / N 邊緣系統 / P 賀爾蒙）→ <strong>Big Five（OCEAN）</strong>。遺傳率約 <strong>.30–.40</strong>；楊國樞提<strong>華人 7 向度</strong>。<strong>MMPI-2</strong>（567 題、10 臨床 + 3 效度量尺，實徵效標計分）；<strong>柯氏</strong>（300 題、38 量尺）。</li>
+            <li><strong>心理分析・社會學習・人本</strong>：Freud 三我（快樂／現實／道德）與 <strong>10 種防衛機轉</strong>（潛抑、替代、投射、反向作用、否認、理智化、抵消、合理化、退化、昇華）；<strong>批評：概念模糊無法否證</strong>。Bandura <strong>相互決定論</strong>（個人↔行為↔環境）、不倒翁實驗、<strong>自我效能</strong>。Rogers <strong>實現傾向</strong>、無條件正向關懷（批評：<strong>循環論證</strong>）。</li>
+          </ul>
+          <div class="oral-box ob-slate">
+            <strong class="o-head">15 秒口試開口模板</strong>
+            <p><strong>問智力理論差別：</strong>「心理計量看分數結構（g、gf-gc、CHC），社會實用跳脫紙筆（多元、EQ、三元實用智力），認知神經用 PASS 對應大腦功能單位。」</p>
+            <p><strong>問佛洛依德為何常被批評：</strong>「最大致命傷是無法否證——太依賴說是固著，太獨立又說是反向作用，怎麼解釋都算它對，沒辦法科學檢驗。」</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- CH 7 -->
+      <section id="ch-7" class="unit-section page-break">
+        <div class="unit-banner u-sage">
+          <div class="unit-tag">Chapter 7 · PDF P1–34 (Book P201–234)</div>
+          <h2>社會認知與社會互動</h2>
+          <p>重點抓牢：四代思考者假設、歸因理論與偏誤、IAT、四大社會影響經典實驗數據與吊橋愛情實驗。</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">心智圖 3｜Ch 7 社會認知與社會互動核心架構</div>
+          <svg id="svg-ch7" viewBox="0 0 920 608" role="img" aria-label="第七章 社會認知與社會互動心智圖">
+<rect x="2" y="2" width="916" height="604" rx="10" fill="#EEF6F2" stroke="#B8DACB" stroke-width="1.2" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 79.5, 222.0 79.5" fill="none" stroke="#2B6852" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 42.5, 420.0 42.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 79.5, 420.0 79.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 116.5, 420.0 116.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 223.0, 222.0 223.0" fill="none" stroke="#2B6852" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 167.5, 420.0 167.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 204.5, 420.0 204.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 241.5, 420.0 241.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 278.5, 420.0 278.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 385.0, 222.0 385.0" fill="none" stroke="#2B6852" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 329.5, 420.0 329.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 366.5, 420.0 366.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 403.5, 420.0 403.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 440.5, 420.0 440.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 528.5, 222.0 528.5" fill="none" stroke="#2B6852" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 528.5 C 397.0 528.5, 397.0 491.5, 420.0 491.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 528.5 C 397.0 528.5, 397.0 528.5, 420.0 528.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 528.5 C 397.0 528.5, 397.0 565.5, 420.0 565.5" fill="none" stroke="#2B6852" stroke-width="1.45" stroke-opacity="0.55" />
+<rect x="18" y="270.0" width="158" height="68" rx="9" fill="#2B6852" />
+<text x="97.0" y="298.0" text-anchor="middle" dominant-baseline="central" font-size="13.4" font-weight="700" fill="#FFFFFF">Ch 7</text>
+<text x="97.0" y="319.0" text-anchor="middle" dominant-baseline="central" font-size="9.8" fill="#FAF8F4" fill-opacity="0.92">社會認知・互動</text>
+<rect x="222" y="62.5" width="152" height="34" rx="7" fill="#2B6852" />
+<text x="298.0" y="79.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">社會認知 4 假設</text>
+<rect x="420" y="28.0" width="325.5" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="42.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">主觀詮釋 &gt; 客觀：畢馬龍效應・確認偏差・自我應驗預言</text>
+<rect x="420" y="65.0" width="306.7" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="79.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">50s 一致性追求者 → 60s 天真科學家（慢思求正確）</text>
+<rect x="420" y="102.0" width="285.4" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="116.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">70s 認知吝嗇者（快思省力）→ 80s+ 機動策略者</text>
+<rect x="222" y="206.0" width="152" height="34" rx="7" fill="#2B6852" />
+<text x="298.0" y="223.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">歸因理論與偏誤</text>
+<rect x="420" y="153.0" width="329.3" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="167.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">海德（內/外）・相對推論（自由・超規範・不尋常效果）</text>
+<rect x="420" y="190.0" width="239.7" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="204.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">凱利共變模式：一致性・特殊性・共識性</text>
+<rect x="420" y="227.0" width="312.3" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="241.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">基本歸因謬誤・行動者觀察者差異・自利 vs. 自我挫敗</text>
+<rect x="420" y="264.0" width="292.3" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="278.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">Gilbert 修正 3 步：分類 → 賦予特質 → 情境修正</text>
+<rect x="222" y="368.0" width="152" height="34" rx="7" fill="#2B6852" />
+<text x="298.0" y="385.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">態度與負面群體</text>
+<rect x="420" y="315.0" width="267.0" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="329.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">外顯（SDR 扭曲）vs. 內隱（IAT 反應時間）</text>
+<rect x="420" y="352.0" width="295.2" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="366.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">刻板印象（認知）→ 偏見（態度）→ 歧視（行為）</text>
+<rect x="420" y="389.0" width="317.4" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="403.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">旁觀者效應（責任分散+觀眾抑制）・社會閒散（拍手）</text>
+<rect x="420" y="426.0" width="323.5" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="440.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">Asch 從眾（76% 順從）・Milgram 服從（63% 按 450V）</text>
+<rect x="222" y="511.5" width="152" height="34" rx="7" fill="#2B6852" />
+<text x="298.0" y="528.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">角色・決策・正面</text>
+<rect x="420" y="477.0" width="296.4" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="491.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">去個人化/匿名效果・監獄模擬實驗（第 6 天中止）</text>
+<rect x="420" y="514.0" width="308.2" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="528.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">團體極化（更極端）vs. 團體思維（豬玀灣壓抑異議）</text>
+<rect x="420" y="551.0" width="301.7" height="29" rx="6" fill="#FFFFFF" stroke="#2B6852" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="565.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">助人 5 步驟；吊橋實驗（激動錯誤歸因與反應極化）</text>
+</svg>
+        </div>
+
+        <article class="card detail-block">
+          <h3>核心概念極速卡（關鍵實驗與數據）</h3>
+          <ul>
+            <li><strong>社會認知與四假設（Fiske &amp; Taylor）</strong>：主觀詮釋大於客觀事實（<strong>畢馬龍效應</strong>、確認偏差、自我應驗預言）。四假設：50s <strong>一致性追求者</strong> → 60s <strong>天真科學家</strong>（慢思）→ 70s <strong>認知吝嗇者</strong>（快思）→ 80s+ <strong>機動策略者</strong>。</li>
+            <li><strong>歸因理論與修正</strong>：<strong>海德</strong>（內/外）；<strong>相對推論</strong>（自由意願・違反規範・不尋常效果）；<strong>凱利共變</strong>（一致性・特殊性・共識性）。偏誤含<strong>基本歸因謬誤</strong>、<strong>行動者觀察者差異</strong>（知覺顯著性）、<strong>自利偏差</strong> vs. <strong>自我挫敗歸因</strong>。Gilbert 3 步驟：分類 → 賦予特質 → 情境修正。</li>
+            <li><strong>態度測量與偏見</strong>：外顯問卷易受<strong>社會期望反應（SDR）</strong>扭曲；<strong>IAT（Greenwald, 1998）</strong>用反應時間測<strong>內隱態度</strong>。<strong>刻板印象</strong>（認知）→ <strong>偏見</strong>（態度）→ <strong>歧視</strong>（行為）。</li>
+            <li><strong>四大社會影響經典數據</strong>：
+              <strong>(1) 旁觀者效應</strong>（Kitty 案 38 人目擊，責任分散 + 觀眾抑制）；
+              <strong>(2) Asch 線段從眾</strong>（<strong>76%</strong> 至少順從一次、僅 24% 從不順從）；
+              <strong>(3) Milgram 服從權威</strong>（<strong>100%</strong> 按至 300V、<strong>63%</strong> 按到底 <strong>450V</strong>；電話醫囑 <strong>21/22</strong> 護士照做）；
+              <strong>(4) Zimbardo 監獄實驗</strong>（<strong>第 6 天</strong>提前終止）。</li>
+            <li><strong>團體決策與正面互動</strong>：<strong>團體極化</strong>（討論變更極端）vs. <strong>團體思維</strong>（豬玀灣壓抑異議，靠匿名／提醒者／外專家防弊）。<strong>吊橋實驗（Dutton &amp; Aron, 1974）</strong>證實<strong>生理激動錯誤歸因</strong>為好感，White (1981) 證實高激動導致<strong>反應極化</strong>。</li>
+          </ul>
+          <div class="oral-box ob-sage">
+            <strong class="o-head">15 秒口試開口模板</strong>
+            <p><strong>問好人為何傷人或冷漠：</strong>「情境壓力常勝過個人特質：冷漠來自旁觀者效應的責任分散與觀眾抑制；傷人則是權威服從（Milgram 63% 按到 450V）、角色宰制（監獄實驗 6 天中止）與去個人化匿名效果。」</p>
+            <p><strong>問如何判斷別人行為原因：</strong>「慢思會當科學家用凱利共變看一致性、特殊性、共識性；省力則當認知吝嗇者，容易掉進高估個性的基本歸因謬誤。」</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- CH 8 -->
+      <section id="ch-8" class="unit-section page-break">
+        <div class="unit-banner u-ochre">
+          <div class="unit-tag">Chapter 8 · PDF P1–27 (Book P235–261)</div>
+          <h2>動機與情緒</h2>
+          <p>重點抓牢：驅力減低與例外、LH/VMH 中樞、遊戲工作化、7 基本表情、三大情緒理論與 Gross 5 階段調節。</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">心智圖 4｜Ch 8 動機與情緒核心架構</div>
+          <svg id="svg-ch8" viewBox="0 0 920 571" role="img" aria-label="第八章 動機與情緒心智圖">
+<rect x="2" y="2" width="916" height="567" rx="10" fill="#FBF3EA" stroke="#E8CBA8" stroke-width="1.2" />
+<path d="M 176.0 285.5 C 199.0 285.5, 199.0 79.5, 222.0 79.5" fill="none" stroke="#A45A1A" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 42.5, 420.0 42.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 79.5, 420.0 79.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 116.5, 420.0 116.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 285.5 C 199.0 285.5, 199.0 204.5, 222.0 204.5" fill="none" stroke="#A45A1A" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 204.5 C 397.0 204.5, 397.0 167.5, 420.0 167.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 204.5 C 397.0 204.5, 397.0 204.5, 420.0 204.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 204.5 C 397.0 204.5, 397.0 241.5, 420.0 241.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 285.5 C 199.0 285.5, 199.0 348.0, 222.0 348.0" fill="none" stroke="#A45A1A" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 348.0 C 397.0 348.0, 397.0 292.5, 420.0 292.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 348.0 C 397.0 348.0, 397.0 329.5, 420.0 329.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 348.0 C 397.0 348.0, 397.0 366.5, 420.0 366.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 348.0 C 397.0 348.0, 397.0 403.5, 420.0 403.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 285.5 C 199.0 285.5, 199.0 491.5, 222.0 491.5" fill="none" stroke="#A45A1A" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 491.5 C 397.0 491.5, 397.0 454.5, 420.0 454.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 491.5 C 397.0 491.5, 397.0 491.5, 420.0 491.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 491.5 C 397.0 491.5, 397.0 528.5, 420.0 528.5" fill="none" stroke="#A45A1A" stroke-width="1.45" stroke-opacity="0.55" />
+<rect x="18" y="251.5" width="158" height="68" rx="9" fill="#A45A1A" />
+<text x="97.0" y="279.5" text-anchor="middle" dominant-baseline="central" font-size="13.4" font-weight="700" fill="#FFFFFF">Ch 8</text>
+<text x="97.0" y="300.5" text-anchor="middle" dominant-baseline="central" font-size="9.8" fill="#FAF8F4" fill-opacity="0.92">動機與情緒</text>
+<rect x="222" y="62.5" width="152" height="34" rx="7" fill="#A45A1A" />
+<text x="298.0" y="79.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">動機學說與生理</text>
+<rect x="420" y="28.0" width="341.4" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="42.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">驅力減低（Hull）→ 最佳激發水準 → 誘因說 → 社會生物學</text>
+<rect x="420" y="65.0" width="346.8" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="79.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">攝食：血糖訊號・LH（飢餓）/ VMH（飽食）・CRE・厭食症</text>
+<rect x="420" y="102.0" width="289.9" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="116.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">性動機：激素影響非唯一；性反應 4 期＋不反應期</text>
+<rect x="222" y="187.5" width="152" height="34" rx="7" fill="#A45A1A" />
+<text x="298.0" y="204.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">成就與需求階層</text>
+<rect x="420" y="153.0" width="313.8" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="167.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">遊戲工作化（Lepper, 1973）：預期獎賞減低內在動機</text>
+<rect x="420" y="190.0" width="313.4" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="204.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">2×2 成就目標：精熟/表現 × 趨向/逃避（文化差異）</text>
+<rect x="420" y="227.0" width="342.1" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="241.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">馬士洛 6 層：生理 → 安全 → 歸屬 → 尊重 → 認知 → 實現</text>
+<rect x="222" y="331.0" width="152" height="34" rx="7" fill="#A45A1A" />
+<text x="298.0" y="348.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">情緒 5 成分</text>
+<rect x="420" y="278.0" width="275.3" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="292.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">認知評估（小亞伯拉罕恐懼制約・認知再評估）</text>
+<rect x="420" y="315.0" width="310.3" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="329.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">生理反應（交感/副交感・測謊器 polygraph 有限制）</text>
+<rect x="420" y="352.0" width="311.6" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="366.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">表情反應（Ekman 7 基本表情・咬筆實驗・展示規則）</text>
+<rect x="420" y="389.0" width="350.4" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="403.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">三大體驗論：詹郎（先身）/ 坎巴（同時）/ 斯辛（身+認知）</text>
+<rect x="222" y="474.5" width="152" height="34" rx="7" fill="#A45A1A" />
+<text x="298.0" y="491.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">功能・認知・調節</text>
+<rect x="420" y="440.0" width="313.6" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="454.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">憤怒（挫折攻擊假說）・悲傷（迴避假說 + 求助假說）</text>
+<rect x="420" y="477.0" width="299.1" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="491.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">擴展與建立理論：正向擴展注意彈性、負向窄化自保</text>
+<rect x="420" y="514.0" width="355.7" height="29" rx="6" fill="#FFFFFF" stroke="#A45A1A" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="528.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">Gross 5 階段：選情境 → 調情境 → 分心 → 再評估 → 調反應</text>
+</svg>
+        </div>
+
+        <article class="card detail-block">
+          <h3>核心概念極速卡（關鍵實驗與對照）</h3>
+          <ul>
+            <li><strong>動機學說與攝食／性</strong>：<strong>驅力減低說（Hull）</strong>難解 <strong>Sheffield (1951)</strong> 公鼠被中斷交配仍跑向母鼠，補上<strong>最佳激發水準說</strong>、<strong>誘因說</strong>與<strong>社會生物學</strong>。飢餓看<strong>血糖</strong>（切胃仍餓）；<strong>LH 飢餓中樞</strong>（毀損拒食）vs. <strong>VMH 飽食中樞</strong>（毀損變 3–4 倍大胖鼠）；控制體重靠<strong>長期抑制飲食（CRE）</strong>。<strong>Masters &amp; Johnson</strong> 性反應 4 期：興奮 → 高原 → 高潮 → 消退（男具不反應期）。</li>
+            <li><strong>內外動機與成就</strong>：<strong>遊戲工作化（Lepper, 1973）</strong>：幼兒「預期獎賞組」兩週後最不愛畫畫。<strong>2×2 成就目標</strong>（Elliot &amp; McGregor）：精熟／表現 × 趨向／逃避。<strong>馬士洛 6 層</strong>：生理 → 安全 → 歸屬 → 尊重 → 認知 → 自我實現。</li>
+            <li><strong>情緒 5 成分與表情</strong>：認知評估（小亞伯拉罕恐懼制約）、生理反應（交感／副交感；<strong>測謊器 polygraph</strong> 易誤判只能參考）、表情反應（Ekman <strong>7 基本表情</strong>：快樂、驚奇、憤怒、厭惡、恐懼、悲傷、輕視；<strong>Strack 咬筆實驗</strong>；<strong>展示規則</strong>）、行為傾向、主觀經驗。</li>
+            <li><strong>情緒理論、認知與調節</strong>：<strong>詹郎</strong>（生理 → 情緒）、<strong>坎巴</strong>（同時平行）、<strong>斯辛</strong>（生理 ＋ 認知評估 → 情緒）。<strong>擴展與建立理論</strong>（正向擴展注意彈性、負向窄化）。<strong>Gross (2014) 5 階段</strong>：情境選擇 → 情境調節 → 注意力分配（分心）→ 認知改變（再評估）→ 反應調整。</li>
+          </ul>
+          <div class="oral-box ob-ochre">
+            <strong class="o-head">15 秒口試開口模板</strong>
+            <p><strong>問三大情緒理論差在哪：</strong>「遇大熊時，詹郎是先發抖才覺得怕；坎巴是身體跟害怕同時來；斯辛是心跳加上大腦評估很危險，兩者結合才成恐懼。」</p>
+            <p><strong>問如何調節負面情緒：</strong>「照 Gross 模式越早越省力：事前選／調情境，當下轉移注意力（分心），改用認知再評估（正向重評或向下比較），最後才是事後反應調整（放鬆）。」</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- CH 9 -->
+      <section id="ch-9" class="unit-section page-break">
+        <div class="unit-banner u-brick">
+          <div class="unit-tag">Chapter 9 · PDF P1–34 (Book P263–296)</div>
+          <h2>心理異常與治療</h2>
+          <p>重點抓牢：異常 4 標準、DSM-5、憂鬱認知三合體、思覺失調多巴胺假說、各學派療法與療效共同因素。</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">心智圖 5｜Ch 9 心理異常與治療核心架構</div>
+          <svg id="svg-ch9" viewBox="0 0 920 608" role="img" aria-label="第九章 心理異常與治療心智圖">
+<rect x="2" y="2" width="916" height="604" rx="10" fill="#FBF0F1" stroke="#E4BFC2" stroke-width="1.2" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 79.5, 222.0 79.5" fill="none" stroke="#8B3238" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 42.5, 420.0 42.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 79.5, 420.0 79.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 116.5, 420.0 116.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 223.0, 222.0 223.0" fill="none" stroke="#8B3238" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 167.5, 420.0 167.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 204.5, 420.0 204.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 241.5, 420.0 241.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 278.5, 420.0 278.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 385.0, 222.0 385.0" fill="none" stroke="#8B3238" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 329.5, 420.0 329.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 366.5, 420.0 366.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 403.5, 420.0 403.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 440.5, 420.0 440.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 304.0 C 199.0 304.0, 199.0 528.5, 222.0 528.5" fill="none" stroke="#8B3238" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 528.5 C 397.0 528.5, 397.0 491.5, 420.0 491.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 528.5 C 397.0 528.5, 397.0 528.5, 420.0 528.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 528.5 C 397.0 528.5, 397.0 565.5, 420.0 565.5" fill="none" stroke="#8B3238" stroke-width="1.45" stroke-opacity="0.55" />
+<rect x="18" y="270.0" width="158" height="68" rx="9" fill="#8B3238" />
+<text x="97.0" y="298.0" text-anchor="middle" dominant-baseline="central" font-size="13.4" font-weight="700" fill="#FFFFFF">Ch 9</text>
+<text x="97.0" y="319.0" text-anchor="middle" dominant-baseline="central" font-size="9.8" fill="#FAF8F4" fill-opacity="0.92">心理異常・治療</text>
+<rect x="222" y="62.5" width="152" height="34" rx="7" fill="#8B3238" />
+<text x="298.0" y="79.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">異常標準與 DSM-5</text>
+<rect x="420" y="28.0" width="309.6" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="42.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">4 標準：統計少數・違社會規範・適應不良・個人痛苦</text>
+<rect x="420" y="65.0" width="312.0" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="79.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">DSM-5（2013）：嚴重度向度・3 面向・文化議題考量</text>
+<rect x="420" y="102.0" width="295.5" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="116.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">ICD-11 列電玩失調症（&gt;1 年）；DSM-5 尚未列入</text>
+<rect x="222" y="206.0" width="152" height="34" rx="7" fill="#8B3238" />
+<text x="298.0" y="223.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">主要心理疾病</text>
+<rect x="420" y="153.0" width="359.1" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="167.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">焦慮症（畏懼/社交/恐慌/GAD）・OCD（缺亞達知覺）・PTSD</text>
+<rect x="420" y="190.0" width="340.0" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="204.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">憂鬱（&gt;2 週, 認知三合體）・雙相（1%）・自殺 FACT 警訊</text>
+<rect x="420" y="227.0" width="341.2" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="241.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">思覺失調：多巴胺（正性多/負性少）・體質壓力・情緒表露</text>
+<rect x="420" y="264.0" width="357.7" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="278.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">反社會/邊緣性人格・ADHD/自閉 3 向度・失智（AD vs 血管）</text>
+<rect x="222" y="368.0" width="152" height="34" rx="7" fill="#8B3238" />
+<text x="298.0" y="385.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">心理治療 4 派+正念</text>
+<rect x="420" y="315.0" width="287.2" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="329.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">心理動力：自由聯想・闡釋・移情（情緒性頓悟）</text>
+<rect x="420" y="352.0" width="340.7" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="366.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">CBT：敏感遞減 vs. 洪水・參與模仿・DBT・RET・貝克 CT</text>
+<rect x="420" y="389.0" width="327.3" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="403.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">人本（Rogers）：真誠一致・無條件正向關懷・同理瞭解</text>
+<rect x="420" y="426.0" width="328.8" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="440.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">團體・家族（代罪羔羊）・正念（MBSR / MBCT / ACT）</text>
+<rect x="222" y="511.5" width="152" height="34" rx="7" fill="#8B3238" />
+<text x="298.0" y="528.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">生物治療與療效</text>
+<rect x="420" y="477.0" width="383.5" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="491.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">抗精神病（TD 副作用）・SSRI・鋰鹽（3–4 週）・BZD（GABA）</text>
+<rect x="420" y="514.0" width="323.2" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="528.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">ECT（重憂鬱, 影響記憶）・rTMS（2 週改善 50–60%）</text>
+<rect x="420" y="551.0" width="309.4" height="29" rx="6" fill="#FFFFFF" stroke="#8B3238" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="565.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">各派療效差不大：實驗者偏好（69% 變異）+ 共同因素</text>
+</svg>
+        </div>
+
+        <article class="card detail-block">
+          <h3>核心概念極速卡（疾病・療法・數據）</h3>
+          <ul>
+            <li><strong>異常 4 標準與 DSM-5</strong>：統計少數、違反社會標準、適應不良、個人痛苦。<strong>DSM-5 (2013)</strong> 結合類別與嚴重度向度，縮為 3 面向。<strong>電玩失調症</strong>：WHO <strong>ICD-11</strong> 列入（>1 年），DSM-5 未列。</li>
+            <li><strong>焦慮・情感・自殺</strong>：<strong>OCD</strong>（每天 >1 小時，缺「夠了」的<strong>亞達知覺 yedasentience</strong>）；<strong>憂鬱症</strong>（>2 週，女盛行率 10–25% 為男 2 倍，<strong>Beck 認知三合體</strong>＋習得無助感）；<strong>雙相</strong>（1%，同卵共病 67%）；自殺警訊 <strong>FACT</strong>（Feelings/Action/Change/Threats）。</li>
+            <li><strong>思覺失調・人格・發展・失智</strong>：思覺失調（0.7%，同卵風險 <strong>48%</strong>），<strong>多巴胺假說</strong>（中腦邊緣過多→<strong>正性症狀</strong>；前額葉過少→<strong>負性症狀</strong>），高<strong>情緒表露</strong>家庭易復發。<strong>邊緣型人格</strong>（非黑即白、怕遺棄、自殺約 6%）；<strong>ADHD</strong>（遺傳力 .80）；<strong>自閉 3 向度</strong>（缺協同注意與裝扮遊戲）；失智（<strong>阿茲海默</strong>漸進 vs. <strong>血管型</strong>驟降）。</li>
+            <li><strong>心理治療重點</strong>：心理動力（自由聯想・闡釋・移情）；CBT（<strong>敏感遞減</strong> vs. <strong>洪水法</strong>、<strong>參與模仿</strong>蛇恐懼效果最佳、<strong>DBT</strong> 治邊緣型、<strong>RET</strong> 挑戰 11 大非理性信念）；人本 <strong>Rogers 3 條件</strong>（一致・無條件正向關懷・同理瞭解）；<strong>正念療法</strong>（MBSR / MBCT / ACT）。</li>
+            <li><strong>生物治療與療效</strong>：抗精神病藥副作用<strong>遲發性運動困難症（TD）</strong>多不可逆；<strong>SSRI</strong>（60% 改善但 80% 一月內停藥）；<strong>鋰鹽</strong>治雙相（3–4 週起效）；<strong>ECT</strong>（重憂鬱）vs. <strong>rTMS</strong>（2 週改善 50–60%）。整合分析 80% 支持有效；各派差不大源於<strong>實驗者偏好（佔 69% 變異）</strong>與<strong>共同因素</strong>。</li>
+          </ul>
+          <div class="oral-box ob-brick">
+            <strong class="o-head">15 秒口試開口模板</strong>
+            <p><strong>問多巴胺假說：</strong>「關鍵在腦區不平衡：中腦到邊緣系統過多產生多出來的正性症狀（幻聽妄想）；前額葉過少造成缺損的負性症狀（低動機退縮）。」</p>
+            <p><strong>問各派療效為何差不多：</strong>「一是研究偏誤（實驗者偏好解釋 69% 變異），二是共享共同因素：溫暖同理關係、提升效能感與提供新觀點。」</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- CH 10 -->
+      <section id="ch-10" class="unit-section page-break">
+        <div class="unit-banner u-teal">
+          <div class="unit-tag">Chapter 10 · PDF P1–30 (Book P297–326)</div>
+          <h2>壓力調適與正向心理</h2>
+          <p>重點抓牢：PNI 心理神經免疫、GAS 3 階段、3C/A/C 性格、問題 vs. 情緒因應、PERMA、ABCDE、正念、Grit 與 HSQ 幽默。</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">心智圖 6｜Ch 10 壓力調適與正向心理核心架構</div>
+          <svg id="svg-ch10" viewBox="0 0 920 645" role="img" aria-label="第十章 壓力調適與正向心理心智圖">
+<rect x="2" y="2" width="916" height="641" rx="10" fill="#EDF4F6" stroke="#B5CFD6" stroke-width="1.2" />
+<path d="M 176.0 322.5 C 199.0 322.5, 199.0 79.5, 222.0 79.5" fill="none" stroke="#265363" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 42.5, 420.0 42.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 79.5, 420.0 79.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 79.5 C 397.0 79.5, 397.0 116.5, 420.0 116.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 322.5 C 199.0 322.5, 199.0 223.0, 222.0 223.0" fill="none" stroke="#265363" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 167.5, 420.0 167.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 204.5, 420.0 204.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 241.5, 420.0 241.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 223.0 C 397.0 223.0, 397.0 278.5, 420.0 278.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 322.5 C 199.0 322.5, 199.0 385.0, 222.0 385.0" fill="none" stroke="#265363" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 329.5, 420.0 329.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 366.5, 420.0 366.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 403.5, 420.0 403.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 385.0 C 397.0 385.0, 397.0 440.5, 420.0 440.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 176.0 322.5 C 199.0 322.5, 199.0 547.0, 222.0 547.0" fill="none" stroke="#265363" stroke-width="2" stroke-opacity="0.72" />
+<path d="M 374.0 547.0 C 397.0 547.0, 397.0 491.5, 420.0 491.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 547.0 C 397.0 547.0, 397.0 528.5, 420.0 528.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 547.0 C 397.0 547.0, 397.0 565.5, 420.0 565.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<path d="M 374.0 547.0 C 397.0 547.0, 397.0 602.5, 420.0 602.5" fill="none" stroke="#265363" stroke-width="1.45" stroke-opacity="0.55" />
+<rect x="18" y="288.5" width="158" height="68" rx="9" fill="#265363" />
+<text x="97.0" y="316.5" text-anchor="middle" dominant-baseline="central" font-size="13.4" font-weight="700" fill="#FFFFFF">Ch 10</text>
+<text x="97.0" y="337.5" text-anchor="middle" dominant-baseline="central" font-size="9.8" fill="#FAF8F4" fill-opacity="0.92">壓力調適・正向</text>
+<rect x="222" y="62.5" width="152" height="34" rx="7" fill="#265363" />
+<text x="298.0" y="79.5" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">壓力 3 歷程與生理</text>
+<rect x="420" y="28.0" width="297.9" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="42.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">壓力源（含日常瑣事）→ 認知評估 → 4 層壓力反應</text>
+<rect x="420" y="65.0" width="330.4" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="79.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">戰或逃（Cannon）・PNI 心理神經免疫（糖水制約實驗）</text>
+<rect x="420" y="102.0" width="324.4" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="116.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">GAS 3 階段（Selye）：警覺 → 抗拒 → 耗竭（免疫降）</text>
+<rect x="222" y="206.0" width="152" height="34" rx="7" fill="#265363" />
+<text x="298.0" y="223.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">性格與壓力因應</text>
+<rect x="420" y="153.0" width="304.9" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="167.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">3C 堅毅（挑戰・承諾・控制）・A 型敵意・C 型壓抑</text>
+<rect x="420" y="190.0" width="284.5" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="204.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">問題導向（可控壓力）vs. 情緒焦點（難控壓力）</text>
+<rect x="420" y="227.0" width="317.9" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="241.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">壓力免疫訓練 3 步：覺察 → 新內在對話 → 新行為評估</text>
+<rect x="420" y="264.0" width="313.6" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="278.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">緩衝資源：知覺控制 + 社會支持（情緒・資產・訊息）</text>
+<rect x="222" y="368.0" width="152" height="34" rx="7" fill="#265363" />
+<text x="298.0" y="385.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">正向心理核心</text>
+<rect x="420" y="315.0" width="303.8" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="329.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">幸福感比例：50% 基因 / 10% 環境 / 40% 意圖性活動</text>
+<rect x="420" y="352.0" width="313.4" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="366.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">PERMA：正性情緒・投入（心流）・關係・意義・成就</text>
+<rect x="420" y="389.0" width="310.7" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="403.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">樂觀解釋風格（外在/不穩/特定）＋ ABCDE 反駁法則</text>
+<rect x="420" y="426.0" width="336.0" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="440.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">正念（MBSR）：覺察・注意・記住（前額葉升/杏仁核降）</text>
+<rect x="222" y="530.0" width="152" height="34" rx="7" fill="#265363" />
+<text x="298.0" y="547.0" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="700" fill="#FFFFFF">感恩・恆毅力・幽默</text>
+<rect x="420" y="477.0" width="299.7" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="491.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">感恩清單（一週一次最佳）・感恩拜訪（Seligman）</text>
+<rect x="420" y="514.0" width="295.0" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="528.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">Grit 恆毅力（Duckworth）：積極努力 + 穩定興趣</text>
+<rect x="420" y="551.0" width="325.3" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="565.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">幽默認知 3 階段：固著 → 失諧 → 解困（Suls/陳學志）</text>
+<rect x="420" y="588.0" width="280.9" height="29" rx="6" fill="#FFFFFF" stroke="#265363" stroke-width="1.15" stroke-opacity="0.58" />
+<text x="432.0" y="602.5" text-anchor="start" dominant-baseline="central" font-size="11.2" fill="#1F1D1A">HSQ 2×2：親和・自我提升 vs. 攻擊・自我貶抑</text>
+</svg>
+        </div>
+
+        <article class="card detail-block">
+          <h3>核心概念極速卡（關鍵理論與比例）</h3>
+          <ul>
+            <li><strong>壓力與生理反應</strong>：3 歷程（壓力源含<strong>日常瑣事</strong> → 認知評估資源 → 壓力反應）。<strong>戰或逃（Cannon）</strong>；<strong>PNI 心理神經免疫（Ader）</strong>糖水制約抑制免疫（並成功減狼瘡女童用藥），皮質類固醇降抗體與淋巴球；<strong>GAS 3 階段（Selye）</strong>：警覺 → 抗拒 → 耗竭。</li>
+            <li><strong>壓力性格與因應</strong>：<strong>3C 堅毅</strong>（挑戰・承諾・控制）；<strong>A 型</strong>（核心致病為<strong>敵意 hostility</strong> → 心臟病）；<strong>C 型</strong>（壓抑怒氣 → 癌症）。<strong>問題導向</strong>（可控壓力）vs. <strong>情緒焦點</strong>（難控壓力）；<strong>壓力免疫訓練 3 步</strong>（覺察 → 新內在對話 → 新行為評估）。社會支持 3 類：情緒・有形資產・訊息。</li>
+            <li><strong>幸福感與樂觀</strong>：<strong>Lyubomirsky 黃金比例</strong>＝<strong>50% 基因</strong>／<strong>10% 環境</strong>／<strong>40% 意圖性活動</strong>。<strong>PERMA</strong>（正性情緒・全心投入／<strong>心流 flow</strong>・關係・意義・成就）。<strong>樂觀解釋風格</strong>（壞事歸<strong>外在・不穩定・特定</strong>）；培養靠 <strong>ABCDE 法則</strong>（D = 反駁）。</li>
+            <li><strong>正念・感恩・恆毅力・幽默</strong>：<strong>MBSR（卡巴金, 1979）</strong>三要素「覺察・注意・記住」，腦造影顯示高正念者<strong>前額葉升、杏仁核降</strong>。<strong>感恩清單</strong>一週一次最佳。<strong>Grit 恆毅力（Duckworth）</strong>＝積極努力（預測力較強）＋穩定興趣（高相關嚴謹性）。<strong>幽默三階段</strong>：固著 → 失諧 → 解困；<strong>HSQ 2×2</strong>：正向（親和・自我提升）vs. 負向（攻擊・自我貶抑）。</li>
+          </ul>
+          <div class="oral-box ob-teal">
+            <strong class="o-head">15 秒口試開口模板</strong>
+            <p><strong>問心理壓力會傷身嗎：</strong>「短期啟動戰或逃，長期走 Selye 的 GAS（警覺→抗拒→耗竭）；PNI 的糖水制約實驗更證明心理歷程會經由神經內分泌抑制免疫系統。」</p>
+            <p><strong>問幽默一定好嗎：</strong>「關鍵在風格而非高低！馬汀 HSQ 2×2 中，親和型和自我提升型有利健康與積極因應，攻擊型和自我貶抑型反而偏向逃避與傷害。」</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- PART 7: 24 ORAL Q&A -->
+      <section id="part-7" class="unit-section page-break qa-section">
+        <div class="unit-banner u-gold">
+          <div class="unit-tag">Part 7 · Oral Exam Practice (24 Questions)</div>
+          <h2>口試模擬實戰 24 題（每章 4 題｜三段式開口公式）</h2>
+          <p>每題固定結構：<strong>【一句定義】→【核心重點】→【舉例收尾】</strong>，大聲唸一次約 25–35 秒，穩住教授追問。</p>
+        </div>
+
+        <div id="qa-ch5" class="qa-header-bar"><h3>Ch 5 推理判斷與決策（第 1–4 題）</h3></div>
+        <div class="accordion">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-terra">Ch 5</span><span>1. 演繹推理與歸納推理差在哪？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>演繹看結論是否必然由前提推出；歸納看證據能讓結論多可信。</p>
+              <p><strong>【重點】</strong>演繹重邏輯形式，前提真結論必真（有效推論）；歸納含不確定性，能帶來新知識但演繹上屬無效（只講堅強與否）。</p>
+              <p><strong>【舉例】</strong>「人皆會死、蘇格拉底是人→必死」是演繹；見十隻白天鵝推天下皆白是歸納（遇黑天鵝即被否證）。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-terra">Ch 5</span><span>2. 為什麼 Wason 選擇作業多數人答錯？三大理論怎麼解釋？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>檢驗條件句「若 P 則 Q」（母音背面必偶數，卡面 E/K/4/7）的演繹作業。</p>
+              <p><strong>【重點】</strong>正解為 <strong>E 與 7</strong>，但不到 10% 翻 7（多錯翻 4，稱相稱偏誤）。心智邏輯論難解釋低答對率；<strong>實用推理基模論</strong>指熟悉許可情境正確率從 15% 升至 <strong>81%</strong>；<strong>心理模式論</strong>歸因於工作記憶超載。</p>
+              <p><strong>【舉例】</strong>換成郵務規則「密封必貼五元郵票」，大家就秒懂要查密封與貼三元的信封。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-terra">Ch 5</span><span>3. 解釋可得性捷思與代表性捷思，各舉一實驗。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>兩者都是系統一（快思）用來省力的捷徑，卻容易偏離機率規準。</p>
+              <p><strong>【重點】</strong><strong>可得性</strong>看記憶有多容易提取；<strong>代表性</strong>看對象像不像典型原型而忽略基礎機率。</p>
+              <p><strong>【舉例】</strong>可得性如<strong>名人名實驗</strong>（80% 判錯名人較多）；代表性如<strong>琳達問題</strong>（85–90% 錯把行員兼女權排在行員前）。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-terra">Ch 5</span><span>4. 什麼是框架效果？對決策有什麼啟示？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>陳述問題的語言框架改變決策者對同一客觀選項的偏好。</p>
+              <p><strong>【重點】</strong>面對獲益傾向<strong>規避風險</strong>；面對損失傾向<strong>尋求風險</strong>。</p>
+              <p><strong>【舉例】</strong><strong>亞洲疾病問題</strong>中，「救活 200 人」72% 選確定案；換成「死 400 人」卻有 78% 改選賭一把。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa-header-bar"><h3>Ch 6 智力、性格與測量（第 5–8 題）</h3></div>
+        <div class="accordion">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-slate">Ch 6</span><span>5. 比較流體智力（gf）與結晶智力（gc），並解釋弗林效應。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>Cattell 將智力分為處理新問題的能力與累積知識的能力。</p>
+              <p><strong>【重點】</strong><strong>流體 gf</strong> 解新奇問題、少靠教育；<strong>結晶 gc</strong> 含詞彙知識、受文化教育塑造。<strong>弗林效應</strong>指世代 IQ 上升（美國百年升約 30 分）。</p>
+              <p><strong>【舉例】</strong>瑞文氏圖形推理偏流體智力，也是弗林效應上升最明顯的領域。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-slate">Ch 6</span><span>6. 智力遺傳率 0.4–0.8，代表個人聰明 60% 靠爸媽嗎？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>不是。<strong>遺傳性（h²）</strong>指某群體中個體間差異可由基因解釋的比例。</p>
+              <p><strong>【重點】</strong>它是<strong>群體指標</strong>，不能套用到單一個體，也不代表特質不可改變（環境越相似，h² 反而越高）。</p>
+              <p><strong>【舉例】</strong>就像身高遺傳率很高，但後天營養改善仍會讓整個世代平均長高。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-slate">Ch 6</span><span>7. 介紹 Big Five 五大性格與台灣本土化觀點。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>詞彙學派以因素分析歸納的五個核心性格向度（<strong>OCEAN</strong>）。</p>
+              <p><strong>【重點】</strong>開放性、負責性、外向性、和悅性、情緒穩定性（神經質），56 國具一致性；但葉光輝提醒直譯可能產生虛假一致。</p>
+              <p><strong>【舉例】</strong>楊國樞提出「<strong>華人基本性格向度</strong>」7 因素，更能反映華人的社會取向。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-slate">Ch 6</span><span>8. 比較特質論、心理分析、社會學習、人本論的核心假設。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>四大性格典範分別從特質、潛意識、學習與成長切入。</p>
+              <p><strong>【重點】</strong>特質論重穩定描述；心理分析重潛意識（缺點：無法否證）；社會學習重觀察學習與<strong>相互決定論</strong>；人本重自由意志與<strong>實現傾向</strong>（易陷循環論證）。</p>
+              <p><strong>【舉例】</strong>看內向學生，特質論給低 E 分；班杜拉看獎懲與自我效能；羅傑斯看有無獲得無條件正向關懷。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa-header-bar"><h3>Ch 7 社會認知與社會互動（第 9–12 題）</h3></div>
+        <div class="accordion">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-sage">Ch 7</span><span>9. 社會心理學如何演變對「人類思考者」的四個假設？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>Fiske &amp; Taylor 整理出四代人類處理社會訊息的理論觀點。</p>
+              <p><strong>【重點】</strong>50s 一致性追求者（平衡）→ 60s 天真科學家（慢思正確）→ 70s 認知吝嗇者（快思省力）→ 80s+ 機動策略者（依動機彈性切換）。</p>
+              <p><strong>【舉例】</strong>簽租屋合約時會當科學家細算，滑短影音評價路人則秒變認知吝嗇者。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-sage">Ch 7</span><span>10. 說明凱利共變模式三準則與基本歸因謬誤。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>共變模式是理性歸因模型；基本歸因謬誤是常見歸因捷徑。</p>
+              <p><strong>【重點】</strong>共變看<strong>一致性、特殊性、共識性</strong>；但現實中人們容易高估內在性情、低估外在情境。</p>
+              <p><strong>【舉例】</strong>店員臉臭時我們常直接覺得「他脾氣差」（內在），卻沒想過他剛被奧客罵（情境）。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-sage">Ch 7</span><span>11. 從眾、服從與旁觀者效應差在哪？各舉一實驗。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>三者皆展現社會情境壓過個人特質的強大影響。</p>
+              <p><strong>【重點】</strong>旁觀者效應源於責任分散與觀眾抑制；從眾順應同儕多數；服從遵照權威命令。</p>
+              <p><strong>【舉例】</strong>Kitty 案（Darley &amp; Latané）；<strong>Asch 線段實驗</strong>（76% 至少順從一次）；<strong>Milgram 電擊實驗</strong>（63% 按到 450V）。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-sage">Ch 7</span><span>12. 什麼是團體極化與團體思維？如何預防團體思維？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>兩種容易在同質化團隊中發生的群體決策偏差。</p>
+              <p><strong>【重點】</strong><strong>極化</strong>讓討論後更極端（更冒險／保守）；<strong>團體思維</strong>在高凝聚力下壓抑異議以求和諧。</p>
+              <p><strong>【舉例】</strong>美國<strong>豬玀灣事件</strong>即團體思維；可用腦力激盪、安排提醒者、匿名意見與外部專家來預防。</p>
+            </div>
+          </details>
+        </div>
+
+        <div id="qa-ch8" class="qa-header-bar"><h3>Ch 8 動機與情緒（第 13–16 題）</h3></div>
+        <div class="accordion">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ochre">Ch 8</span><span>13. 為什麼驅力減低說不夠解釋所有動機？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>Hull 的驅力減低說主張行為都在消除不舒服的失衡緊張。</p>
+              <p><strong>【重點】</strong>它無法解釋人為何主動追求刺激或享受高張力，需輔以<strong>最佳激發水準說</strong>與<strong>誘因說</strong>。</p>
+              <p><strong>【舉例】</strong><strong>Sheffield (1951)</strong> 在公鼠射精前一秒分開牠們，公鼠卻照跑不誤，證明減低驅力非唯一原則。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ochre">Ch 8</span><span>14. 什麼是「遊戲工作化」？有何實務提醒？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>對本來就感興趣的活動給外在獎賞，反而削弱內在動機。</p>
+              <p><strong>【重點】</strong>外在獎賞會把「出於好奇好玩」的歸因取代成「為了換獎勵才做」。</p>
+              <p><strong>【舉例】</strong><strong>Lepper (1973)</strong> 幼兒畫畫實驗中，預期獎賞組兩週後自發畫畫時間最少；獎勵應謹慎設計。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ochre">Ch 8</span><span>15. 比較詹郎、坎巴、斯辛三大情緒理論，並舉吊橋實驗。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>三者爭論生理反應、認知評估與主觀情緒的先後與角色。</p>
+              <p><strong>【重點】</strong><strong>詹郎</strong>先身體後情緒；<strong>坎巴</strong>兩者同時平行；<strong>斯辛</strong>生理激發加認知評估才成情緒。</p>
+              <p><strong>【舉例】</strong><strong>Dutton &amp; Aron (1974)</strong> 吊橋實驗中，男性將危橋心跳誤歸因為對女助理吸引，支持斯辛二氏論。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-ochre">Ch 8</span><span>16. 用 Gross 五階段舉例「失戀參加前任婚禮」的情緒調節。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>Gross (2014) 依情緒產生順序提出的五個調節介入點。</p>
+              <p><strong>【重點】</strong>事前選／調情境，事中注意力分配與認知改變（再評估），事後反應調整。</p>
+              <p><strong>【舉例】</strong>不去（選擇）→ 坐最遠背對位子（調節）→ 聊新聞分心（注意）→ 祝福對方（認知改變）→ 微笑深呼吸（反應調整）。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa-header-bar"><h3>Ch 9 心理異常與治療（第 17–20 題）</h3></div>
+        <div class="accordion">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-brick">Ch 9</span><span>17. 心理學用哪四個標準判定異常行為？為何需要 DSM-5？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>臨床須綜合評估四項指標，沒有單一標準能完美區分正常與異常。</p>
+              <p><strong>【重點】</strong>統計少數、違反社會標準、適應不良、個人痛苦（如天才是少數卻非疾病）。</p>
+              <p><strong>【舉例】</strong><strong>DSM-5</strong> 透過症狀與嚴重度向度統一標準並考量文化差異與社會失能，提升診斷一致性。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-brick">Ch 9</span><span>18. 比較憂鬱症與雙相情緒障礙症，並解釋貝克認知三合體。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>兩者皆屬情感性疾病，但情緒擺盪方向不同。</p>
+              <p><strong>【重點】</strong><strong>憂鬱</strong>持續低落 >2 週（失能首因，女為男 2 倍）；<strong>雙相</strong>在憂鬱與狂躁間交替（盛行約 1%）。<strong>認知三合體</strong>指負向看待自我、世界、未來。</p>
+              <p><strong>【舉例】</strong>一次考差就斷定「我沒救、世界不公平、未來全毀」，就是典型認知三合體。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-brick">Ch 9</span><span>19. 比較敏感遞減法與洪水法，以及羅傑斯以人為中心三條件。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>前兩者為行為療法恐懼處遇；後者為人本治療核心態度。</p>
+              <p><strong>【重點】</strong><strong>敏感遞減</strong>採階層＋放鬆逐步克服；<strong>洪水法</strong>直接暴露最怕刺激。<strong>羅傑斯三條件</strong>：真誠一致、無條件積極關懷、同理瞭解。</p>
+              <p><strong>【舉例】</strong>怕電梯由想像漸進到獨搭 20 分鐘是敏感遞減；直接帶進電梯待到不慌是洪水法。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-brick">Ch 9</span><span>20. 簡述抗精神病藥副作用，以及 ECT 與 rTMS 的差異。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>皆屬改變腦生化或電活動的生物性治療。</p>
+              <p><strong>【重點】</strong>抗精神病藥阻斷多巴胺改善正性症狀，但恐引發不可逆的<strong>遲發性運動困難症（TD）</strong>。ECT 通電引痙攣（影響記憶）；rTMS 用磁波無創刺激腦區。</p>
+              <p><strong>【舉例】</strong>台灣衛福部已核准 rTMS 治療憂鬱症，連續兩週約 50–60% 患者明顯改善且較溫和。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa-header-bar"><h3>Ch 10 壓力調適與正向心理（第 21–24 題）</h3></div>
+        <div class="accordion">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-teal">Ch 10</span><span>21. 說明 GAS 三階段，以及 A 型與 C 型性格的健康風險。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>Selye 的一般適應症候群描述持續壓力下的生理反應歷程。</p>
+              <p><strong>【重點】</strong><strong>警覺</strong>（戰或逃）→ <strong>抗拒</strong>（撐住但脆弱）→ <strong>耗竭</strong>（免疫崩潰）。<strong>A 型</strong>核心致病因子是<strong>敵意</strong>（心臟病）；<strong>C 型</strong>壓抑怒氣（癌症風險）。</p>
+              <p><strong>【舉例】</strong>期末週硬撐是抗拒期，考完隔天馬上重感冒就是進入耗竭期。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-teal">Ch 10</span><span>22. 區分問題導向與情緒焦點因應（以明天口試為例）。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>Lazarus &amp; Folkman 按目標區分的兩類壓力因應策略。</p>
+              <p><strong>【重點】</strong><strong>問題導向</strong>直接改變壓力源（可控壓力）；<strong>情緒焦點</strong>調整感受與想法（難控壓力），兩者可併用。</p>
+              <p><strong>【舉例】</strong>速讀這份心智圖並練 15 秒模板是問題導向；深呼吸安撫焦慮則是情緒焦點。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-teal">Ch 10</span><span>23. 解釋樂觀解釋風格與 ABCDE 法則。</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>從歸因挫折的方式來界定可後天培養的「小樂觀」。</p>
+              <p><strong>【重點】</strong>樂觀者把壞事歸為<strong>外在・不穩定・特定</strong>；<strong>ABCDE</strong> 為事件（A）→ 信念（B）→ 後果（C）→ <strong>反駁（D）</strong> → 激勵（E）。</p>
+              <p><strong>【舉例】</strong>一題卡住後用 D 反駁「只是這章不熟，其他章不錯」，就能重新穩住心態（E）。</p>
+            </div>
+          </details>
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-teal">Ch 10</span><span>24. 什麼是恆毅力（Grit）與正念（Mindfulness）？各有何效益？</span></summary>
+            <div class="qa-body">
+              <p><strong>【定義】</strong>正向心理學中兩項皆可後天培養的重要心理資源。</p>
+              <p><strong>【重點】</strong><strong>恆毅力</strong>（Duckworth）＝積極努力＋穩定興趣（努力持續性預測力強）；<strong>正念</strong>（Kabat-Zinn）＝對當下有意識、不加批判的覺察（覺察・注意・記住）。</p>
+              <p><strong>【舉例】</strong>高正念者前額葉活化升、杏仁核降，有助降焦慮與反芻；高恆毅力者在拼字比賽與軍訓更堅持。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>普通心理學 Ch 5～10｜口試急救速讀心智圖（7 張 SVG 心智圖・24 題三段式擬答）</span>
+        <span>建議列印尺寸：A4（列印時自動顯示全文、展開擬答與解除遮罩）</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const speedBtn = document.getElementById("btn-mindmap-only");
+      const maskBtn = document.getElementById("btn-toggle-mask");
+      const qaBtn = document.getElementById("btn-toggle-all-qa");
+      const printBtn = document.getElementById("btn-print");
+      const allDetails = Array.from(document.querySelectorAll(".qa-item"));
+      const clozeItems = Array.from(document.querySelectorAll(".cloze"));
+
+      if (speedBtn) {
+        speedBtn.addEventListener("click", function () {
+          const active = body.classList.toggle("mindmap-only");
+          speedBtn.setAttribute("aria-pressed", String(active));
+          speedBtn.textContent = active ? "切回完整筆記" : "極速模式：只看心智圖";
+        });
+      }
+
+      if (maskBtn) {
+        maskBtn.addEventListener("click", function () {
+          const active = body.classList.toggle("mask-active");
+          maskBtn.setAttribute("aria-pressed", String(active));
+          maskBtn.textContent = active ? "關閉背誦遮罩" : "開啟背誦遮罩";
+          if (!active) {
+            clozeItems.forEach(function (el) {
+              el.classList.remove("revealed");
+              el.setAttribute("aria-pressed", "false");
+            });
+          }
+        });
+      }
+
+      function toggleCloze(el) {
+        if (!body.classList.contains("mask-active")) return;
+        const shown = el.classList.toggle("revealed");
+        el.setAttribute("aria-pressed", String(shown));
+      }
+
+      clozeItems.forEach(function (el) {
+        el.addEventListener("click", function () { toggleCloze(el); });
+        el.addEventListener("keydown", function (e) {
+          if ((e.key === "Enter" || e.key === " ") && body.classList.contains("mask-active")) {
+            e.preventDefault();
+            toggleCloze(el);
+          }
+        });
+      });
+
+      function syncQaButtonState() {
+        if (!qaBtn || allDetails.length === 0) return;
+        const allOpen = allDetails.every(function (d) { return d.open; });
+        qaBtn.setAttribute("aria-expanded", String(allOpen));
+        qaBtn.textContent = allOpen ? "收合全部口試擬答" : "展開全部口試擬答";
+      }
+
+      if (qaBtn) {
+        qaBtn.addEventListener("click", function () {
+          if (body.classList.contains("mindmap-only")) {
+            body.classList.remove("mindmap-only");
+            if (speedBtn) {
+              speedBtn.setAttribute("aria-pressed", "false");
+              speedBtn.textContent = "極速模式：只看心智圖";
+            }
+          }
+          const expand = qaBtn.getAttribute("aria-expanded") !== "true";
+          allDetails.forEach(function (d) { d.open = expand; });
+          syncQaButtonState();
+        });
+      }
+
+      allDetails.forEach(function (d) {
+        d.addEventListener("toggle", syncQaButtonState);
+      });
+
+      let prePrintStates = null;
+      function prepareForPrint() {
+        prePrintStates = allDetails.map(function (d) { return d.open; });
+        allDetails.forEach(function (d) { d.open = true; });
+      }
+      function restoreAfterPrint() {
+        if (prePrintStates) {
+          allDetails.forEach(function (d, idx) { d.open = prePrintStates[idx]; });
+          prePrintStates = null;
+          syncQaButtonState();
+        }
+      }
+      window.addEventListener("beforeprint", prepareForPrint);
+      window.addEventListener("afterprint", restoreAfterPrint);
+      if (printBtn) {
+        printBtn.addEventListener("click", function () {
+          prepareForPrint();
+          window.print();
+          setTimeout(restoreAfterPrint, 800);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
